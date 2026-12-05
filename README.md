@@ -15,8 +15,12 @@ Each folder has a README saying what belongs there.
 
 ## Setup
 
-Next.js app not scaffolded yet. Install and run commands will go here.
+Needs Node 20 or later.
 
 ```
+npm install
 cp .env.example .env.local   # optional; mocks are used when keys are missing
+npm run dev                  # http://localhost:3000
 ```
+
+Other commands: `npm run build`, `npm run typecheck`.

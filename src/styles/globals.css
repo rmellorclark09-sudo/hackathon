@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+/* Design tokens. See AGENTS.md > Design. */
+@theme {
+  --color-bg: #fafafa;
+  --color-panel: #ffffff;
+  --color-border: #dce7f2;
+  --color-text: #0f2a43;
+  --color-primary: #1a63c4;
+  --color-primary-hover: #124a96;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-heading: var(--font-space-grotesk), system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+}

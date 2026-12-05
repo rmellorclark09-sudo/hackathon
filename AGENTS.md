@@ -121,7 +121,11 @@ Scaffold the file structure above with a running Next.js app: landing page, empt
 
 ## Commands
 
-To be filled in once the scaffold exists (install, dev, build, lint, test).
+- Install: `npm install`
+- Dev server: `npm run dev` (http://localhost:3000)
+- Build: `npm run build`
+- Type check: `npm run typecheck`
+- Lint and test: not set up yet.
 
 ## Decisions log
 
