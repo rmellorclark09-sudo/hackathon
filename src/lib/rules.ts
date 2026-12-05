@@ -133,7 +133,7 @@ function getChain(locId: string): string[] {
   return chain;
 }
 
-const LOCAL_STEPS = new Set(["SCOPE", "DECL", "WEBSEARCH", "CONDUCT", "TRAIN", "PROC"]);
+const LOCAL_STEPS = new Set(["SCOPE", "WEBSEARCH", "CONDUCT", "TRAIN", "PROC"]);
 
 function getEffectiveRules(locationId: string, rules: Rule[]): EffectiveRule[] {
   const chain = getChain(locationId);
@@ -166,10 +166,12 @@ const CREDENTIAL_TO_REQ: Record<string, string> = {
   identity_verification: "ID",
   recency_of_practice: "RECENCY",
   cpd_statement: "CPD",
+  visa_status: "VISA",
+  criminal_declaration: "DECL",
 };
 
 interface DoctorFacts {
-  credentials: { credential_type: string; status: string; valid_until: string | null }[];
+  credentials: { credential_type: string; status: string; valid_until: string | null; timestamp: string | null }[];
 }
 
 function checkRule(rule: EffectiveRule, doctor: DoctorFacts): RuleCheckResult {
@@ -189,6 +191,10 @@ function checkRule(rule: EffectiveRule, doctor: DoctorFacts): RuleCheckResult {
   const matchingCreds = doctor.credentials.filter((c) => matchingCredTypes.includes(c.credential_type));
 
   if (matchingCreds.length === 0) {
+    // VISA: no visa credential means citizen/PR — not applicable, not a gap
+    if (rule.requirement_id === "VISA") {
+      return { requirement_id: rule.requirement_id, requirement_name: rule.requirement_name, rule, status: "not_applicable" as const, message: "No visa on file — citizen or permanent resident" };
+    }
     if (rule.status === "conditional" || rule.status === "recommended") {
       return { requirement_id: rule.requirement_id, requirement_name: rule.requirement_name, rule, status: "review", message: "No credential on file — may need manual review" };
     }
@@ -196,24 +202,35 @@ function checkRule(rule: EffectiveRule, doctor: DoctorFacts): RuleCheckResult {
   }
 
   const cred = matchingCreds[0];
+  const r = { requirement_id: rule.requirement_id, requirement_name: rule.requirement_name, rule };
 
   if (cred.status === "suspended") {
-    return { requirement_id: rule.requirement_id, requirement_name: rule.requirement_name, rule, status: "gap", message: "Credential suspended" };
+    return { ...r, status: "gap" as const, message: "Credential suspended" };
   }
   if (cred.status === "expired") {
-    return { requirement_id: rule.requirement_id, requirement_name: rule.requirement_name, rule, status: "gap", message: "Credential expired — renewal required" };
+    return { ...r, status: "gap" as const, message: "Credential expired — renewal required" };
   }
   if (cred.status === "not_submitted") {
-    return { requirement_id: rule.requirement_id, requirement_name: rule.requirement_name, rule, status: "gap", message: "Not yet submitted" };
+    return { ...r, status: "gap" as const, message: "Not yet submitted" };
   }
   if (cred.valid_until && new Date(cred.valid_until) < new Date()) {
-    return { requirement_id: rule.requirement_id, requirement_name: rule.requirement_name, rule, status: "gap", message: "Credential has expired" };
-  }
-  if (cred.status === "verified_with_conditions") {
-    return { requirement_id: rule.requirement_id, requirement_name: rule.requirement_name, rule, status: "review", message: "Verified with conditions — review against rule" };
+    return { ...r, status: "gap" as const, message: "Credential has expired" };
   }
 
-  return { requirement_id: rule.requirement_id, requirement_name: rule.requirement_name, rule, status: "pass", message: "Credential verified and current" };
+  // Check freshness against max_age_days if rule specifies it
+  const maxAge = rule.params?.max_age_days as number | undefined;
+  if (maxAge && cred.timestamp) {
+    const proofAge = Math.floor((Date.now() - new Date(cred.timestamp).getTime()) / (1000 * 60 * 60 * 24));
+    if (proofAge > maxAge) {
+      return { ...r, status: "gap" as const, message: `Proof is ${proofAge} days old — this location requires within ${maxAge} days` };
+    }
+  }
+
+  if (cred.status === "verified_with_conditions") {
+    return { ...r, status: "review" as const, message: "Verified with conditions — review against rule" };
+  }
+
+  return { ...r, status: "pass" as const, message: "Credential verified and current" };
 }
 
 export async function getLocations(): Promise<Location[]> {

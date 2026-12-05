@@ -63,9 +63,11 @@ const CREDENTIAL_TO_REQ: Record<string, string> = {
   identity_verification: "ID",
   recency_of_practice: "RECENCY",
   cpd_statement: "CPD",
+  visa_status: "VISA",
+  criminal_declaration: "DECL",
 };
 
-const LOCAL_STEPS = new Set(["SCOPE", "DECL", "WEBSEARCH", "CONDUCT", "TRAIN", "PROC"]);
+const LOCAL_STEPS = new Set(["SCOPE", "WEBSEARCH", "CONDUCT", "TRAIN", "PROC"]);
 
 export interface RuleCoverage {
   requirement_id: string;
@@ -142,6 +144,20 @@ export async function verifyCredentialFileForLocation(
       .find((p) => p !== undefined);
 
     if (!matchingProof) {
+      // No visa credential = citizen/PR, not a gap
+      if (rule.requirement_id === "VISA") {
+        return {
+          requirement_id: rule.requirement_id,
+          requirement_name: rule.requirement_name,
+          status: "not_applicable" as const,
+          credential_type: null,
+          proof_valid: null,
+          not_expired: null,
+          rule_text: rule.rule,
+          inherited_from: rule.inherited_from,
+          evidence: rule.evidence,
+        };
+      }
       const status = (rule.status === "conditional" || rule.status === "recommended")
         ? "review" as const
         : "gap" as const;
@@ -199,7 +215,9 @@ export async function verifyCredentialFile(file: CredentialFile): Promise<Creden
       const proofValid = await verifyProof(entry.proof, entry.public_signals);
       const notExpired = entry.valid_until === null || new Date(entry.valid_until) > now;
 
-      let message = "ZK proof verified ✓";
+      const proofAgeDays = Math.floor((now.getTime() - new Date(entry.timestamp).getTime()) / (1000 * 60 * 60 * 24));
+
+      let message = `ZK proof verified ✓ (${proofAgeDays}d old)`;
       if (!commitmentValid) message = "Commitment mismatch — document may have been tampered with";
       else if (!proofValid) message = "ZK proof invalid — proof does not verify";
       else if (!notExpired) message = "Credential has expired";
@@ -209,6 +227,7 @@ export async function verifyCredentialFile(file: CredentialFile): Promise<Creden
         commitment_valid: commitmentValid,
         proof_valid: proofValid,
         not_expired: notExpired,
+        proof_age_days: proofAgeDays,
         source: entry.source,
         timestamp: entry.timestamp,
         message,

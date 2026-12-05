@@ -127,6 +127,34 @@
             "compliant": true
           },
           "simulated": true
+        },
+        {
+          "credential_type": "recency_of_practice",
+          "status": "verified",
+          "proof_type": "pdf_signature",
+          "content_hash": "8efa03d1eb16c79e43954252e4e5f74e88a55e550afe7fec36e965944058b1e9",
+          "source": "ACRRM",
+          "timestamp": "2026-11-01T10:00:00Z",
+          "valid_until": "2027-11-01",
+          "details": {
+            "hours_last_12_months": 1800,
+            "setting": "Rural generalist, Longreach Hospital"
+          },
+          "simulated": true
+        },
+        {
+          "credential_type": "criminal_declaration",
+          "status": "verified",
+          "proof_type": "pdf_signature",
+          "content_hash": "3c1ec778a9bb15c40c93f1e2944c9bee8599cd12a876e4aab8957264461899d2",
+          "source": "Self-declaration",
+          "timestamp": "2026-11-28T09:30:00Z",
+          "valid_until": null,
+          "details": {
+            "declared": true,
+            "outcome": "Nil to disclose"
+          },
+          "simulated": true
         }
       ]
     },
@@ -248,7 +276,7 @@
       "college": "ACEM",
       "home_state": "VIC",
       "home_town": "Melbourne",
-      "scenario": "locum — fully credentialled, applying to multiple rural sites simultaneously",
+      "scenario": "locum — fully credentialled with recency and declaration, applying to multiple rural sites",
       "credentials": [
         {
           "credential_type": "ahpra_registration",
@@ -362,6 +390,34 @@
           "details": {
             "triennium": "2024–2026",
             "compliant": true
+          },
+          "simulated": true
+        },
+        {
+          "credential_type": "recency_of_practice",
+          "status": "verified",
+          "proof_type": "pdf_signature",
+          "content_hash": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2",
+          "source": "ACEM",
+          "timestamp": "2026-11-15T10:00:00Z",
+          "valid_until": "2027-11-15",
+          "details": {
+            "hours_last_12_months": 2200,
+            "setting": "Emergency departments, various hospitals VIC"
+          },
+          "simulated": true
+        },
+        {
+          "credential_type": "criminal_declaration",
+          "status": "verified",
+          "proof_type": "pdf_signature",
+          "content_hash": "b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3",
+          "source": "Self-declaration",
+          "timestamp": "2026-12-01T08:30:00Z",
+          "valid_until": null,
+          "details": {
+            "declared": true,
+            "outcome": "Nil to disclose"
           },
           "simulated": true
         }
@@ -498,12 +554,12 @@
     {
       "doctor_id": "DOC-005",
       "registration_number": "MED0009000010",
-      "name": "Dr Owen Baxter",
+      "name": "Dr Oluwaseun Adeyemi",
       "specialty": "General practice",
       "college": "RACGP",
       "home_state": "WA",
       "home_town": "Perth",
-      "scenario": "new grad — limited registration, missing several credentials, needs supervised practice",
+      "scenario": "IMG new grad — limited registration, on 482 visa, missing several credentials, needs supervised practice",
       "credentials": [
         {
           "credential_type": "ahpra_registration",
@@ -592,6 +648,22 @@
           "valid_until": null,
           "details": {
             "note": "Not required for provisional registrants in first year"
+          },
+          "simulated": true
+        },
+        {
+          "credential_type": "visa_status",
+          "status": "verified",
+          "proof_type": "pdf_signature",
+          "content_hash": "3cf36a601b4766dd163dbae4854732ebecfa6bfe1d4ad46514a89ada1962d07e",
+          "source": "VEVO (Visa Entitlement Verification Online)",
+          "timestamp": "2026-12-01T10:00:00Z",
+          "valid_until": "2028-11-30",
+          "details": {
+            "visa_subclass": "482",
+            "visa_name": "Temporary Skill Shortage",
+            "work_conditions": "May only work for the sponsoring employer (District of Workforce Shortage exemption applies)",
+            "country_of_qualification": "Nigeria"
           },
           "simulated": true
         }
