@@ -1,2 +1,22 @@
-# hackathon
-A-Team Hackathon Repo - Shared space for building doctor credential app
+# Credos
+
+Verify once, decide locally. Hackathon prototype (Hacks of Kindness, Sydney, Dec 2026) to cut repeated credentialling paperwork for rural and locum doctors.
+
+Read `AGENTS.md` first: idea, constraints, stack, file structure and conventions.
+
+## Layout
+
+- `data/` synthetic register, requirements by location, sample doctors
+- `scripts/` Python tools that build and query `data/`
+- `src/` Next.js app (doctor view, hospital view, API routes)
+- `docs/` research and pitch material
+
+Each folder has a README saying what belongs there.
+
+## Setup
+
+Next.js app not scaffolded yet. Install and run commands will go here.
+
+```
+cp .env.example .env.local   # optional; mocks are used when keys are missing
+```
