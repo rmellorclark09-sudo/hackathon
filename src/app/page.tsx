@@ -2,8 +2,9 @@ import Link from "next/link";
 
 const views = [
   { href: "/partner", title: "Partner (doctor)", blurb: "Mobile credential wallet — share evidence, respond to hospital requests, manage placements." },
+  { href: "/hospital-view", title: "Hospital (Figma)", blurb: "Credentialling queue, credential file, source check, local scope decision — mobile prototype." },
   { href: "/doctor", title: "Doctor profiles", blurb: "Browse doctor profiles with credential status and ZK proof generation." },
-  { href: "/hospital", title: "Hospital / Agency", blurb: "Queue, credential file, source check, and the local scope decision." },
+  { href: "/hospital", title: "Hospital / Agency", blurb: "Data-driven queue with real JSON loaders and agency support." },
 ];
 
 export default function Home() {
