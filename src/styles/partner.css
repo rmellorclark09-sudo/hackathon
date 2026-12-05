@@ -233,3 +233,6 @@ p { color: var(--muted); font-size: 14px; line-height: 1.55; }
   .bottom-nav, .sticky-action { bottom: 18px; border-radius: 0 0 28px 28px; }
   .sheet-overlay { inset-block: 18px; }
 }
+
+.credential-actions-row { display: flex; gap: 12px; margin-top: 4px; }
+.credential-actions-row .inline-link { font-size: 12px; }
