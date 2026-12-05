@@ -1,0 +1,3137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- MOCK practitioner register for the Credos hackathon demo.
+     Every person and registration number here is synthetic.
+     Fields follow the Ahpra public register page; element names are our own.
+     Unique key: Practitioner/RegistrationNumber (enforced in ahpra_mock_register.xsd).
+     Dates are ISO (yyyy-mm-dd); the register itself displays dd/mm/yyyy. -->
+<PractitionerRegister source="MOCK DATA - not Ahpra data" generated="2026-12-05" recordCount="60">
+  <Practitioner mockScenario="clean-specialist-rural-generalist">
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Lachlan</GivenNames>
+      <FamilyName>Mokoena</FamilyName>
+      <DisplayName>Dr Lachlan Mokoena</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000001</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2009-01-12</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+      <Registration>
+        <RegistrationType>Specialist</RegistrationType>
+        <Specialty>General practice</Specialty>
+        <FieldOfSpecialtyPractice>Rural generalist medicine</FieldOfSpecialtyPractice>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Male</Sex>
+      <Languages count="2">
+        <Language>Mandarin</Language>
+        <Language>Hindi</Language>
+      </Languages>
+      <Qualifications count="2">
+        <Qualification>
+          <Title>Bachelor of Medicine/Bachelor of Surgery</Title>
+          <Institution>James Cook University</Institution>
+          <Country>Australia</Country>
+          <Year>2008</Year>
+        </Qualification>
+        <Qualification>
+          <Title>Fellowship of the Australian College of Rural and Remote Medicine</Title>
+          <Country>Australia</Country>
+          <Year>2015</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>LONGREACH</Suburb>
+      <State>QLD</State>
+      <Postcode>4730</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner mockScenario="conditions-prescribing">
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Priya</GivenNames>
+      <FamilyName>Marchetti</FamilyName>
+      <DisplayName>Dr Priya Marchetti</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000002</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="1">
+      <Condition>The practitioner must not prescribe, supply or administer Schedule 8 medicines.</Condition>
+    </Conditions>
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>1996-10-04</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="1">
+          <Condition>The practitioner must not prescribe, supply or administer Schedule 8 medicines.</Condition>
+        </Conditions>
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Female</Sex>
+      <Languages count="1">
+        <Language>Spanish</Language>
+      </Languages>
+      <Qualifications count="1">
+        <Qualification>
+          <Title>Bachelor of Medicine, Bachelor of Surgery</Title>
+          <Institution>University of the Philippines</Institution>
+          <Country>Philippines</Country>
+          <Year>1993</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>EMERALD</Suburb>
+      <State>QLD</State>
+      <Postcode>4720</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner mockScenario="conditions-practice-setting">
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Kirra</GivenNames>
+      <FamilyName>Okonkwo</FamilyName>
+      <DisplayName>Dr Kirra Okonkwo</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000003</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="2">
+      <Condition>The practitioner must practise only in a group practice with at least two other registered medical practitioners.</Condition>
+      <Condition>The practitioner must not work more than 40 hours in any seven-day period.</Condition>
+    </Conditions>
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2002-03-18</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="2">
+          <Condition>The practitioner must practise only in a group practice with at least two other registered medical practitioners.</Condition>
+          <Condition>The practitioner must not work more than 40 hours in any seven-day period.</Condition>
+        </Conditions>
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Female</Sex>
+      <Languages count="0" />
+      <Qualifications count="1">
+        <Qualification>
+          <Title>Bachelor of Medicine, Bachelor of Surgery</Title>
+          <Institution>University of Malaya</Institution>
+          <Country>Malaysia</Country>
+          <Year>1996</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>NARRABRI</Suburb>
+      <State>NSW</State>
+      <Postcode>2390</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner mockScenario="undertaking-education">
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Hamid</GivenNames>
+      <FamilyName>Tjandra</FamilyName>
+      <DisplayName>Dr Hamid Tjandra</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000004</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="1">
+      <Undertaking>The practitioner undertakes to complete a Board-approved program of education on clinical record keeping and to provide evidence of completion.</Undertaking>
+    </Undertakings>
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2012-01-16</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+      <Registration>
+        <RegistrationType>Specialist</RegistrationType>
+        <Specialty>Physician</Specialty>
+        <FieldOfSpecialtyPractice>General medicine</FieldOfSpecialtyPractice>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Male</Sex>
+      <Languages count="1">
+        <Language>Japanese</Language>
+      </Languages>
+      <Qualifications count="2">
+        <Qualification>
+          <Title>Bachelor of Medicine/Bachelor of Surgery</Title>
+          <Institution>University of Melbourne</Institution>
+          <Country>Australia</Country>
+          <Year>2011</Year>
+        </Qualification>
+        <Qualification>
+          <Title>Fellowship of the Royal Australasian College of Physicians</Title>
+          <Country>Australia</Country>
+          <Year>2016</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>BRISBANE</Suburb>
+      <State>QLD</State>
+      <Postcode>4000</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner mockScenario="reprimand-on-record">
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Yuki</GivenNames>
+      <FamilyName>Sandhu</FamilyName>
+      <DisplayName>Dr Yuki Sandhu</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000005</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="1">
+      <Reprimand>The practitioner was reprimanded by a tribunal on 14/03/2024.</Reprimand>
+    </Reprimands>
+    <DateOfFirstRegistration>2018-01-15</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+      <Registration>
+        <RegistrationType>Specialist</RegistrationType>
+        <Specialty>General practice</Specialty>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Female</Sex>
+      <Languages count="1">
+        <Language>Spanish</Language>
+      </Languages>
+      <Qualifications count="2">
+        <Qualification>
+          <Title>Doctor of Medicine</Title>
+          <Institution>University of Tasmania</Institution>
+          <Country>Australia</Country>
+          <Year>2017</Year>
+        </Qualification>
+        <Qualification>
+          <Title>Fellowship of the Royal Australian College of General Practitioners</Title>
+          <Country>Australia</Country>
+          <Year>2023</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>CHARLEVILLE</Suburb>
+      <State>QLD</State>
+      <Postcode>4470</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner mockScenario="suspended">
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Hannah</GivenNames>
+      <FamilyName>Hallows</FamilyName>
+      <DisplayName>Dr Hannah Hallows</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000006</RegistrationNumber>
+    <RegistrationStatus>Suspended</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2010-01-12</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Female</Sex>
+      <Languages count="0" />
+      <Qualifications count="1">
+        <Qualification>
+          <Title>Bachelor of Medicine/Bachelor of Surgery</Title>
+          <Institution>University of Adelaide</Institution>
+          <Country>Australia</Country>
+          <Year>2009</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>PARRAMATTA</Suburb>
+      <State>NSW</State>
+      <Postcode>2150</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner mockScenario="limited-area-of-need-supervised">
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Hamid</GivenNames>
+      <FamilyName>Bhattacharya</FamilyName>
+      <DisplayName>Dr Hamid Bhattacharya</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000007</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2022-11-03</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>Limited</RegistrationType>
+        <RegistrationSubType>Area of need</RegistrationSubType>
+        <RegistrationExpiryDate>2027-03-14</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="1">
+          <Notation>Registration is limited to practice in the approved position at the approved location.</Notation>
+        </Notations>
+        <RegistrationRequirements count="2">
+          <RegistrationRequirement>Supervised practice - Level 2 supervision.</RegistrationRequirement>
+          <RegistrationRequirement>Must comply with the Board-approved supervised practice plan.</RegistrationRequirement>
+        </RegistrationRequirements>
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Male</Sex>
+      <Languages count="0" />
+      <Qualifications count="1">
+        <Qualification>
+          <Title>Bachelor of Medicine, Bachelor of Surgery</Title>
+          <Institution>University of the Philippines</Institution>
+          <Country>Philippines</Country>
+          <Year>2019</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>WALGETT</Suburb>
+      <State>NSW</State>
+      <Postcode>2832</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner mockScenario="limited-expiry-passed-late-period">
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Angus</GivenNames>
+      <FamilyName>Brannigan</FamilyName>
+      <DisplayName>Dr Angus Brannigan</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000008</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2022-02-09</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>Limited</RegistrationType>
+        <RegistrationSubType>Postgraduate training or supervised practice</RegistrationSubType>
+        <RegistrationExpiryDate>2026-11-20</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="1">
+          <RegistrationRequirement>Supervised practice - Level 1 supervision.</RegistrationRequirement>
+        </RegistrationRequirements>
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Male</Sex>
+      <Languages count="0" />
+      <Qualifications count="1">
+        <Qualification>
+          <Title>Bachelor of Medicine, Bachelor of Surgery</Title>
+          <Institution>University of Otago</Institution>
+          <Country>New Zealand</Country>
+          <Year>2019</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>MOUNT ISA</Suburb>
+      <State>QLD</State>
+      <Postcode>4825</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner mockScenario="provisional-supervised">
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Priya</GivenNames>
+      <FamilyName>Vukovic</FamilyName>
+      <DisplayName>Dr Priya Vukovic</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000009</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2024-07-22</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>Provisional</RegistrationType>
+        <RegistrationExpiryDate>2027-06-02</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="1">
+          <RegistrationRequirement>Must complete 12 months of supervised practice in approved positions.</RegistrationRequirement>
+        </RegistrationRequirements>
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Female</Sex>
+      <Languages count="2">
+        <Language>Tagalog</Language>
+        <Language>Greek</Language>
+      </Languages>
+      <Qualifications count="1">
+        <Qualification>
+          <Title>Bachelor of Medicine, Bachelor of Surgery</Title>
+          <Institution>University of Malaya</Institution>
+          <Country>Malaysia</Country>
+          <Year>2016</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>KATHERINE</Suburb>
+      <State>NT</State>
+      <Postcode>0850</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner mockScenario="non-practising">
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Bronte</GivenNames>
+      <FamilyName>Lindqvist</FamilyName>
+      <DisplayName>Dr Bronte Lindqvist</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000010</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2020-01-11</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>Non-practising</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Female</Sex>
+      <Languages count="0" />
+      <Qualifications count="1">
+        <Qualification>
+          <Title>Doctor of Medicine</Title>
+          <Institution>University of Sydney</Institution>
+          <Country>Australia</Country>
+          <Year>2019</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>LONGREACH</Suburb>
+      <State>QLD</State>
+      <Postcode>4730</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner mockScenario="specialist-only-no-general">
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Kirra</GivenNames>
+      <FamilyName>Mokoena</FamilyName>
+      <DisplayName>Dr Kirra Mokoena</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000011</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2025-02-17</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>Specialist</RegistrationType>
+        <Specialty>Anaesthesia</Specialty>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="1">
+          <Notation>Registered under the specialist pathway.</Notation>
+        </Notations>
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Female</Sex>
+      <Languages count="1">
+        <Language>Hindi</Language>
+      </Languages>
+      <Qualifications count="2">
+        <Qualification>
+          <Title>Bachelor of Medicine, Bachelor of Surgery</Title>
+          <Institution>University of Edinburgh</Institution>
+          <Country>United Kingdom</Country>
+          <Year>2004</Year>
+        </Qualification>
+        <Qualification>
+          <Title>Fellowship of the Royal College of Anaesthetists</Title>
+          <Country>United Kingdom</Country>
+          <Year>2013</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>BROOME</Suburb>
+      <State>WA</State>
+      <Postcode>6725</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner mockScenario="endorsement-acupuncture">
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Sipho</GivenNames>
+      <FamilyName>Brannigan</FamilyName>
+      <DisplayName>Dr Sipho Brannigan</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000012</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2013-01-10</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="1">
+          <Endorsement>Acupuncture</Endorsement>
+        </Endorsements>
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Male</Sex>
+      <Languages count="1">
+        <Language>Sinhalese</Language>
+      </Languages>
+      <Qualifications count="1">
+        <Qualification>
+          <Title>Bachelor of Medicine/Bachelor of Surgery</Title>
+          <Institution>University of Queensland</Institution>
+          <Country>Australia</Country>
+          <Year>2012</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>CHARLEVILLE</Suburb>
+      <State>QLD</State>
+      <Postcode>4470</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner mockScenario="nurse-practitioner-endorsed">
+    <Name>
+      <Title>Ms</Title>
+      <GivenNames>Leila</GivenNames>
+      <FamilyName>Sandhu</FamilyName>
+      <DisplayName>Ms Leila Sandhu</DisplayName>
+    </Name>
+    <Profession>Nurse</Profession>
+    <RegistrationNumber>NMW0009000001</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2007-02-05</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <Division>Registered nurse (Division 1)</Division>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-05-31</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="1">
+          <Endorsement>Nurse practitioner</Endorsement>
+        </Endorsements>
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Female</Sex>
+      <Languages count="0" />
+      <Qualifications count="2">
+        <Qualification>
+          <Title>Bachelor of Nursing</Title>
+          <Institution>Flinders University</Institution>
+          <Country>Australia</Country>
+          <Year>2006</Year>
+        </Qualification>
+        <Qualification>
+          <Title>Master of Nurse Practitioner</Title>
+          <Institution>Flinders University</Institution>
+          <Country>Australia</Country>
+          <Year>2015</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>CEDUNA</Suburb>
+      <State>SA</State>
+      <Postcode>5690</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner mockScenario="nurse-rural-isolated-practice-endorsement">
+    <Name>
+      <Title>Mr</Title>
+      <GivenNames>Wei</GivenNames>
+      <FamilyName>Osei</FamilyName>
+      <DisplayName>Mr Wei Osei</DisplayName>
+    </Name>
+    <Profession>Nurse</Profession>
+    <RegistrationNumber>NMW0009000002</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>1994-08-28</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <Division>Registered nurse (Division 1)</Division>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-05-31</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="1">
+          <Endorsement>Scheduled medicines (rural and isolated practice)</Endorsement>
+        </Endorsements>
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Male</Sex>
+      <Languages count="1">
+        <Language>Sinhalese</Language>
+      </Languages>
+      <Qualifications count="1">
+        <Qualification>
+          <Title>Bachelor of Nursing</Title>
+          <Institution>Deakin University</Institution>
+          <Country>Australia</Country>
+          <Year>1993</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>WEIPA</Suburb>
+      <State>QLD</State>
+      <Postcode>4874</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner mockScenario="nurse-and-midwife-dual">
+    <Name>
+      <Title>Mr</Title>
+      <GivenNames>Idris</GivenNames>
+      <FamilyName>Mokoena</FamilyName>
+      <DisplayName>Mr Idris Mokoena</DisplayName>
+    </Name>
+    <Profession>Nurse and Midwife</Profession>
+    <RegistrationNumber>NMW0009000003</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2016-01-07</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <Division>Registered nurse (Division 1)</Division>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-05-31</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+      <Registration>
+        <Division>Midwife</Division>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-05-31</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Male</Sex>
+      <Languages count="1">
+        <Language>Hindi</Language>
+      </Languages>
+      <Qualifications count="1">
+        <Qualification>
+          <Title>Diploma of Nursing</Title>
+          <Institution>University of Melbourne</Institution>
+          <Country>Australia</Country>
+          <Year>2015</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>THURSDAY ISLAND</Suburb>
+      <State>QLD</State>
+      <Postcode>4875</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner mockScenario="nurse-grandfathered-qualification">
+    <Name>
+      <Title>Mr</Title>
+      <GivenNames>Arjun</GivenNames>
+      <FamilyName>Tjandra</FamilyName>
+      <DisplayName>Mr Arjun Tjandra</DisplayName>
+    </Name>
+    <Profession>Nurse</Profession>
+    <RegistrationNumber>NMW0009000004</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>1987-07-06</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <Division>Registered nurse (Division 1)</Division>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-05-31</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Male</Sex>
+      <Languages count="0" />
+      <Qualifications count="1">
+        <Qualification>
+          <Title>Qualified under the Health Practitioner Regulation National Law in accordance with s.269</Title>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>ESPERANCE</Suburb>
+      <State>WA</State>
+      <Postcode>6450</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Kirra</GivenNames>
+      <FamilyName>Whitlock</FamilyName>
+      <DisplayName>Dr Kirra Whitlock</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000013</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2019-01-09</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+      <Registration>
+        <RegistrationType>Specialist</RegistrationType>
+        <Specialty>Anaesthesia</Specialty>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Female</Sex>
+      <Languages count="2">
+        <Language>Tagalog</Language>
+        <Language>Sinhalese</Language>
+      </Languages>
+      <Qualifications count="2">
+        <Qualification>
+          <Title>Doctor of Medicine</Title>
+          <Institution>University of Melbourne</Institution>
+          <Country>Australia</Country>
+          <Year>2018</Year>
+        </Qualification>
+        <Qualification>
+          <Title>Fellowship of the Australian and New Zealand College of Anaesthetists</Title>
+          <Country>Australia</Country>
+          <Year>2026</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>MILDURA</Suburb>
+      <State>VIC</State>
+      <Postcode>3500</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Mei</GivenNames>
+      <FamilyName>Vukovic</FamilyName>
+      <DisplayName>Dr Mei Vukovic</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000014</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2019-01-16</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+      <Registration>
+        <RegistrationType>Specialist</RegistrationType>
+        <Specialty>General practice</Specialty>
+        <FieldOfSpecialtyPractice>Rural generalist medicine</FieldOfSpecialtyPractice>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Female</Sex>
+      <Languages count="0" />
+      <Qualifications count="2">
+        <Qualification>
+          <Title>Bachelor of Medicine/Bachelor of Surgery</Title>
+          <Institution>Monash University</Institution>
+          <Country>Australia</Country>
+          <Year>2018</Year>
+        </Qualification>
+        <Qualification>
+          <Title>Fellowship of the Australian College of Rural and Remote Medicine</Title>
+          <Country>Australia</Country>
+          <Year>2026</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>BROOME</Suburb>
+      <State>WA</State>
+      <Postcode>6725</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Rosa</GivenNames>
+      <FamilyName>Trevaskis</FamilyName>
+      <DisplayName>Dr Rosa Trevaskis</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000015</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2005-01-13</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+      <Registration>
+        <RegistrationType>Specialist</RegistrationType>
+        <Specialty>General practice</Specialty>
+        <FieldOfSpecialtyPractice>Rural generalist medicine</FieldOfSpecialtyPractice>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Female</Sex>
+      <Languages count="0" />
+      <Qualifications count="2">
+        <Qualification>
+          <Title>Bachelor of Medicine/Bachelor of Surgery</Title>
+          <Institution>University of Newcastle</Institution>
+          <Country>Australia</Country>
+          <Year>2004</Year>
+        </Qualification>
+        <Qualification>
+          <Title>Fellowship of the Australian College of Rural and Remote Medicine</Title>
+          <Country>Australia</Country>
+          <Year>2010</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>QUEENSTOWN</Suburb>
+      <State>TAS</State>
+      <Postcode>7467</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Jarrah</GivenNames>
+      <FamilyName>Osei</FamilyName>
+      <DisplayName>Dr Jarrah Osei</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000016</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2014-01-11</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+      <Registration>
+        <RegistrationType>Specialist</RegistrationType>
+        <Specialty>General practice</Specialty>
+        <FieldOfSpecialtyPractice>Rural generalist medicine</FieldOfSpecialtyPractice>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Male</Sex>
+      <Languages count="0" />
+      <Qualifications count="2">
+        <Qualification>
+          <Title>Doctor of Medicine</Title>
+          <Institution>University of Queensland</Institution>
+          <Country>Australia</Country>
+          <Year>2013</Year>
+        </Qualification>
+        <Qualification>
+          <Title>Fellowship of the Australian College of Rural and Remote Medicine</Title>
+          <Country>Australia</Country>
+          <Year>2018</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>BOURKE</Suburb>
+      <State>NSW</State>
+      <Postcode>2840</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Sipho</GivenNames>
+      <FamilyName>van der Berg</FamilyName>
+      <DisplayName>Dr Sipho van der Berg</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000017</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2011-01-09</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Male</Sex>
+      <Languages count="2">
+        <Language>Japanese</Language>
+        <Language>Sinhalese</Language>
+      </Languages>
+      <Qualifications count="1">
+        <Qualification>
+          <Title>Bachelor of Medicine/Bachelor of Surgery</Title>
+          <Institution>Flinders University</Institution>
+          <Country>Australia</Country>
+          <Year>2010</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>COBAR</Suburb>
+      <State>NSW</State>
+      <Postcode>2835</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Imogen</GivenNames>
+      <FamilyName>van der Berg</FamilyName>
+      <DisplayName>Dr Imogen van der Berg</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000018</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>1989-01-18</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+      <Registration>
+        <RegistrationType>Specialist</RegistrationType>
+        <Specialty>Surgery</Specialty>
+        <FieldOfSpecialtyPractice>General surgery</FieldOfSpecialtyPractice>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Female</Sex>
+      <Languages count="1">
+        <Language>Japanese</Language>
+      </Languages>
+      <Qualifications count="2">
+        <Qualification>
+          <Title>Doctor of Medicine</Title>
+          <Institution>University of Adelaide</Institution>
+          <Country>Australia</Country>
+          <Year>1988</Year>
+        </Qualification>
+        <Qualification>
+          <Title>Fellowship of the Royal Australasian College of Surgeons</Title>
+          <Country>Australia</Country>
+          <Year>1993</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>NARRABRI</Suburb>
+      <State>NSW</State>
+      <Postcode>2390</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Mrs</Title>
+      <GivenNames>Yuki</GivenNames>
+      <FamilyName>Rahimi</FamilyName>
+      <DisplayName>Mrs Yuki Rahimi</DisplayName>
+    </Name>
+    <Profession>Nurse</Profession>
+    <RegistrationNumber>NMW0009000005</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2011-07-24</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <Division>Enrolled nurse (Division 2)</Division>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-05-31</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Female</Sex>
+      <Languages count="2">
+        <Language>Sinhalese</Language>
+        <Language>Hindi</Language>
+      </Languages>
+      <Qualifications count="1">
+        <Qualification>
+          <Title>Diploma of Nursing</Title>
+          <Institution>University of Melbourne</Institution>
+          <Country>Australia</Country>
+          <Year>2010</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>ROMA</Suburb>
+      <State>QLD</State>
+      <Postcode>4455</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Amara</GivenNames>
+      <FamilyName>Whitlock</FamilyName>
+      <DisplayName>Dr Amara Whitlock</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000019</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>1998-01-17</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+      <Registration>
+        <RegistrationType>Specialist</RegistrationType>
+        <Specialty>Surgery</Specialty>
+        <FieldOfSpecialtyPractice>General surgery</FieldOfSpecialtyPractice>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Female</Sex>
+      <Languages count="1">
+        <Language>Polish</Language>
+      </Languages>
+      <Qualifications count="2">
+        <Qualification>
+          <Title>Doctor of Medicine</Title>
+          <Institution>University of Tasmania</Institution>
+          <Country>Australia</Country>
+          <Year>1997</Year>
+        </Qualification>
+        <Qualification>
+          <Title>Fellowship of the Royal Australasian College of Surgeons</Title>
+          <Country>Australia</Country>
+          <Year>2004</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>MOUNT ISA</Suburb>
+      <State>QLD</State>
+      <Postcode>4825</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Amara</GivenNames>
+      <FamilyName>Abernethy</FamilyName>
+      <DisplayName>Dr Amara Abernethy</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000020</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>1997-01-11</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+      <Registration>
+        <RegistrationType>Specialist</RegistrationType>
+        <Specialty>General practice</Specialty>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Female</Sex>
+      <Languages count="2">
+        <Language>Greek</Language>
+        <Language>Hindi</Language>
+      </Languages>
+      <Qualifications count="2">
+        <Qualification>
+          <Title>Bachelor of Medicine/Bachelor of Surgery</Title>
+          <Institution>University of Western Australia</Institution>
+          <Country>Australia</Country>
+          <Year>1996</Year>
+        </Qualification>
+        <Qualification>
+          <Title>Fellowship of the Royal Australian College of General Practitioners</Title>
+          <Country>Australia</Country>
+          <Year>2003</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>THURSDAY ISLAND</Suburb>
+      <State>QLD</State>
+      <Postcode>4875</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Imogen</GivenNames>
+      <FamilyName>Ngata</FamilyName>
+      <DisplayName>Dr Imogen Ngata</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000021</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>1992-01-15</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+      <Registration>
+        <RegistrationType>Specialist</RegistrationType>
+        <Specialty>Obstetrics and gynaecology</Specialty>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Female</Sex>
+      <Languages count="1">
+        <Language>Spanish</Language>
+      </Languages>
+      <Qualifications count="2">
+        <Qualification>
+          <Title>Doctor of Medicine</Title>
+          <Institution>Flinders University</Institution>
+          <Country>Australia</Country>
+          <Year>1991</Year>
+        </Qualification>
+        <Qualification>
+          <Title>Fellowship of the Royal Australian and New Zealand College of Obstetricians and Gynaecologists</Title>
+          <Country>Australia</Country>
+          <Year>1997</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>QUEENSTOWN</Suburb>
+      <State>TAS</State>
+      <Postcode>7467</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Bronte</GivenNames>
+      <FamilyName>Rahimi</FamilyName>
+      <DisplayName>Dr Bronte Rahimi</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000022</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>1998-01-10</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+      <Registration>
+        <RegistrationType>Specialist</RegistrationType>
+        <Specialty>Physician</Specialty>
+        <FieldOfSpecialtyPractice>General medicine</FieldOfSpecialtyPractice>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Female</Sex>
+      <Languages count="1">
+        <Language>Mandarin</Language>
+      </Languages>
+      <Qualifications count="2">
+        <Qualification>
+          <Title>Doctor of Medicine</Title>
+          <Institution>Monash University</Institution>
+          <Country>Australia</Country>
+          <Year>1997</Year>
+        </Qualification>
+        <Qualification>
+          <Title>Fellowship of the Royal Australasian College of Physicians</Title>
+          <Country>Australia</Country>
+          <Year>2002</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>SMITHTON</Suburb>
+      <State>TAS</State>
+      <Postcode>7330</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Kwame</GivenNames>
+      <FamilyName>Demirci</FamilyName>
+      <DisplayName>Dr Kwame Demirci</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000023</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2014-02-17</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+      <Registration>
+        <RegistrationType>Specialist</RegistrationType>
+        <Specialty>Anaesthesia</Specialty>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Male</Sex>
+      <Languages count="0" />
+      <Qualifications count="2">
+        <Qualification>
+          <Title>Bachelor of Medicine, Bachelor of Surgery</Title>
+          <Institution>University of Cape Town</Institution>
+          <Country>South Africa</Country>
+          <Year>2005</Year>
+        </Qualification>
+        <Qualification>
+          <Title>Fellowship of the Australian and New Zealand College of Anaesthetists</Title>
+          <Country>Australia</Country>
+          <Year>2022</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>BOURKE</Suburb>
+      <State>NSW</State>
+      <Postcode>2840</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Bronte</GivenNames>
+      <FamilyName>Bhattacharya</FamilyName>
+      <DisplayName>Dr Bronte Bhattacharya</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000024</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2001-01-15</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Female</Sex>
+      <Languages count="1">
+        <Language>Yoruba</Language>
+      </Languages>
+      <Qualifications count="1">
+        <Qualification>
+          <Title>Doctor of Medicine</Title>
+          <Institution>James Cook University</Institution>
+          <Country>Australia</Country>
+          <Year>2000</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>HORSHAM</Suburb>
+      <State>VIC</State>
+      <Postcode>3400</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Mr</Title>
+      <GivenNames>Declan</GivenNames>
+      <FamilyName>Yamaguchi</FamilyName>
+      <DisplayName>Mr Declan Yamaguchi</DisplayName>
+    </Name>
+    <Profession>Nurse</Profession>
+    <RegistrationNumber>NMW0009000006</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2012-07-15</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <Division>Registered nurse (Division 1)</Division>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-05-31</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Male</Sex>
+      <Languages count="0" />
+      <Qualifications count="1">
+        <Qualification>
+          <Title>Bachelor of Nursing</Title>
+          <Institution>Flinders University</Institution>
+          <Country>Australia</Country>
+          <Year>2011</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>DENILIQUIN</Suburb>
+      <State>NSW</State>
+      <Postcode>2710</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Tomasz</GivenNames>
+      <FamilyName>van der Berg</FamilyName>
+      <DisplayName>Dr Tomasz van der Berg</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000025</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>1998-01-18</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Male</Sex>
+      <Languages count="2">
+        <Language>Tagalog</Language>
+        <Language>Hindi</Language>
+      </Languages>
+      <Qualifications count="1">
+        <Qualification>
+          <Title>Doctor of Medicine</Title>
+          <Institution>Deakin University</Institution>
+          <Country>Australia</Country>
+          <Year>1997</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>MOUNT ISA</Suburb>
+      <State>QLD</State>
+      <Postcode>4825</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Bronte</GivenNames>
+      <FamilyName>Castellanos</FamilyName>
+      <DisplayName>Dr Bronte Castellanos</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000026</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>1999-01-11</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+      <Registration>
+        <RegistrationType>Specialist</RegistrationType>
+        <Specialty>Psychiatry</Specialty>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Female</Sex>
+      <Languages count="2">
+        <Language>Hindi</Language>
+        <Language>Spanish</Language>
+      </Languages>
+      <Qualifications count="2">
+        <Qualification>
+          <Title>Bachelor of Medicine/Bachelor of Surgery</Title>
+          <Institution>Deakin University</Institution>
+          <Country>Australia</Country>
+          <Year>1998</Year>
+        </Qualification>
+        <Qualification>
+          <Title>Fellowship of the Royal Australian and New Zealand College of Psychiatrists</Title>
+          <Country>Australia</Country>
+          <Year>2006</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>HORSHAM</Suburb>
+      <State>VIC</State>
+      <Postcode>3400</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Declan</GivenNames>
+      <FamilyName>Lindqvist</FamilyName>
+      <DisplayName>Dr Declan Lindqvist</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000027</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2016-09-15</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+      <Registration>
+        <RegistrationType>Specialist</RegistrationType>
+        <Specialty>Anaesthesia</Specialty>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Male</Sex>
+      <Languages count="0" />
+      <Qualifications count="2">
+        <Qualification>
+          <Title>Bachelor of Medicine, Bachelor of Surgery</Title>
+          <Institution>University of Cape Town</Institution>
+          <Country>South Africa</Country>
+          <Year>2011</Year>
+        </Qualification>
+        <Qualification>
+          <Title>Fellowship of the Australian and New Zealand College of Anaesthetists</Title>
+          <Country>Australia</Country>
+          <Year>2020</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>KALGOORLIE</Suburb>
+      <State>WA</State>
+      <Postcode>6430</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Tomasz</GivenNames>
+      <FamilyName>Tjandra</FamilyName>
+      <DisplayName>Dr Tomasz Tjandra</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000028</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>1995-01-12</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+      <Registration>
+        <RegistrationType>Specialist</RegistrationType>
+        <Specialty>General practice</Specialty>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Male</Sex>
+      <Languages count="0" />
+      <Qualifications count="2">
+        <Qualification>
+          <Title>Doctor of Medicine</Title>
+          <Institution>University of Melbourne</Institution>
+          <Country>Australia</Country>
+          <Year>1994</Year>
+        </Qualification>
+        <Qualification>
+          <Title>Fellowship of the Royal Australian College of General Practitioners</Title>
+          <Country>Australia</Country>
+          <Year>2000</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>TENNANT CREEK</Suburb>
+      <State>NT</State>
+      <Postcode>0860</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Sipho</GivenNames>
+      <FamilyName>Mokoena</FamilyName>
+      <DisplayName>Dr Sipho Mokoena</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000029</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2020-01-09</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Male</Sex>
+      <Languages count="0" />
+      <Qualifications count="1">
+        <Qualification>
+          <Title>Doctor of Medicine</Title>
+          <Institution>Flinders University</Institution>
+          <Country>Australia</Country>
+          <Year>2019</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>CONDOBOLIN</Suburb>
+      <State>NSW</State>
+      <Postcode>2877</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Anjali</GivenNames>
+      <FamilyName>Marchetti</FamilyName>
+      <DisplayName>Dr Anjali Marchetti</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000030</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>1994-01-09</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Female</Sex>
+      <Languages count="0" />
+      <Qualifications count="1">
+        <Qualification>
+          <Title>Bachelor of Medicine/Bachelor of Surgery</Title>
+          <Institution>James Cook University</Institution>
+          <Country>Australia</Country>
+          <Year>1993</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>DENILIQUIN</Suburb>
+      <State>NSW</State>
+      <Postcode>2710</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Bronte</GivenNames>
+      <FamilyName>Abernethy</FamilyName>
+      <DisplayName>Dr Bronte Abernethy</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000031</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2015-01-17</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+      <Registration>
+        <RegistrationType>Specialist</RegistrationType>
+        <Specialty>General practice</Specialty>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Female</Sex>
+      <Languages count="0" />
+      <Qualifications count="2">
+        <Qualification>
+          <Title>Bachelor of Medicine/Bachelor of Surgery</Title>
+          <Institution>James Cook University</Institution>
+          <Country>Australia</Country>
+          <Year>2014</Year>
+        </Qualification>
+        <Qualification>
+          <Title>Fellowship of the Royal Australian College of General Practitioners</Title>
+          <Country>Australia</Country>
+          <Year>2023</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>WEIPA</Suburb>
+      <State>QLD</State>
+      <Postcode>4874</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Ms</Title>
+      <GivenNames>Ngaire</GivenNames>
+      <FamilyName>Okonkwo</FamilyName>
+      <DisplayName>Ms Ngaire Okonkwo</DisplayName>
+    </Name>
+    <Profession>Nurse</Profession>
+    <RegistrationNumber>NMW0009000007</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2005-09-25</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <Division>Registered nurse (Division 1)</Division>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-05-31</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Female</Sex>
+      <Languages count="0" />
+      <Qualifications count="1">
+        <Qualification>
+          <Title>Bachelor of Nursing</Title>
+          <Institution>University of Queensland</Institution>
+          <Country>Australia</Country>
+          <Year>2004</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>NHULUNBUY</Suburb>
+      <State>NT</State>
+      <Postcode>0880</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Ngaire</GivenNames>
+      <FamilyName>Lindqvist</FamilyName>
+      <DisplayName>Dr Ngaire Lindqvist</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000032</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>1991-01-08</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+      <Registration>
+        <RegistrationType>Specialist</RegistrationType>
+        <Specialty>Obstetrics and gynaecology</Specialty>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Female</Sex>
+      <Languages count="0" />
+      <Qualifications count="2">
+        <Qualification>
+          <Title>Bachelor of Medicine/Bachelor of Surgery</Title>
+          <Institution>University of Sydney</Institution>
+          <Country>Australia</Country>
+          <Year>1990</Year>
+        </Qualification>
+        <Qualification>
+          <Title>Fellowship of the Royal Australian and New Zealand College of Obstetricians and Gynaecologists</Title>
+          <Country>Australia</Country>
+          <Year>1998</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>WEIPA</Suburb>
+      <State>QLD</State>
+      <Postcode>4874</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Mrs</Title>
+      <GivenNames>Anjali</GivenNames>
+      <FamilyName>Sandhu</FamilyName>
+      <DisplayName>Mrs Anjali Sandhu</DisplayName>
+    </Name>
+    <Profession>Nurse</Profession>
+    <RegistrationNumber>NMW0009000008</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2018-12-07</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <Division>Registered nurse (Division 1)</Division>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-05-31</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Female</Sex>
+      <Languages count="1">
+        <Language>Spanish</Language>
+      </Languages>
+      <Qualifications count="1">
+        <Qualification>
+          <Title>Bachelor of Nursing</Title>
+          <Institution>University of Queensland</Institution>
+          <Country>Australia</Country>
+          <Year>2017</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>ESPERANCE</Suburb>
+      <State>WA</State>
+      <Postcode>6450</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Kirra</GivenNames>
+      <FamilyName>Lindqvist</FamilyName>
+      <DisplayName>Dr Kirra Lindqvist</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000033</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>1989-01-18</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+      <Registration>
+        <RegistrationType>Specialist</RegistrationType>
+        <Specialty>Emergency medicine</Specialty>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Female</Sex>
+      <Languages count="0" />
+      <Qualifications count="2">
+        <Qualification>
+          <Title>Doctor of Medicine</Title>
+          <Institution>University of Melbourne</Institution>
+          <Country>Australia</Country>
+          <Year>1988</Year>
+        </Qualification>
+        <Qualification>
+          <Title>Fellowship of the Australasian College for Emergency Medicine</Title>
+          <Country>Australia</Country>
+          <Year>1994</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>CONDOBOLIN</Suburb>
+      <State>NSW</State>
+      <Postcode>2877</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Rafael</GivenNames>
+      <FamilyName>Osei</FamilyName>
+      <DisplayName>Dr Rafael Osei</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000034</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>1991-01-10</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+      <Registration>
+        <RegistrationType>Specialist</RegistrationType>
+        <Specialty>General practice</Specialty>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Male</Sex>
+      <Languages count="0" />
+      <Qualifications count="2">
+        <Qualification>
+          <Title>Bachelor of Medicine/Bachelor of Surgery</Title>
+          <Institution>University of Adelaide</Institution>
+          <Country>Australia</Country>
+          <Year>1990</Year>
+        </Qualification>
+        <Qualification>
+          <Title>Fellowship of the Royal Australian College of General Practitioners</Title>
+          <Country>Australia</Country>
+          <Year>1998</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>BROKEN HILL</Suburb>
+      <State>NSW</State>
+      <Postcode>2880</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Angus</GivenNames>
+      <FamilyName>Castellanos</FamilyName>
+      <DisplayName>Dr Angus Castellanos</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000035</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2008-01-13</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+      <Registration>
+        <RegistrationType>Specialist</RegistrationType>
+        <Specialty>General practice</Specialty>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Male</Sex>
+      <Languages count="0" />
+      <Qualifications count="2">
+        <Qualification>
+          <Title>Bachelor of Medicine/Bachelor of Surgery</Title>
+          <Institution>University of Queensland</Institution>
+          <Country>Australia</Country>
+          <Year>2007</Year>
+        </Qualification>
+        <Qualification>
+          <Title>Fellowship of the Royal Australian College of General Practitioners</Title>
+          <Country>Australia</Country>
+          <Year>2014</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>KALGOORLIE</Suburb>
+      <State>WA</State>
+      <Postcode>6430</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Declan</GivenNames>
+      <FamilyName>Castellanos</FamilyName>
+      <DisplayName>Dr Declan Castellanos</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000036</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2008-07-19</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+      <Registration>
+        <RegistrationType>Specialist</RegistrationType>
+        <Specialty>General practice</Specialty>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Male</Sex>
+      <Languages count="1">
+        <Language>Maori</Language>
+      </Languages>
+      <Qualifications count="2">
+        <Qualification>
+          <Title>Bachelor of Medicine, Bachelor of Surgery</Title>
+          <Institution>University of Edinburgh</Institution>
+          <Country>United Kingdom</Country>
+          <Year>2004</Year>
+        </Qualification>
+        <Qualification>
+          <Title>Fellowship of the Royal Australian College of General Practitioners</Title>
+          <Country>Australia</Country>
+          <Year>2015</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>BOURKE</Suburb>
+      <State>NSW</State>
+      <Postcode>2840</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Kirra</GivenNames>
+      <FamilyName>Bhattacharya</FamilyName>
+      <DisplayName>Dr Kirra Bhattacharya</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000037</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2006-12-17</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+      <Registration>
+        <RegistrationType>Specialist</RegistrationType>
+        <Specialty>Surgery</Specialty>
+        <FieldOfSpecialtyPractice>General surgery</FieldOfSpecialtyPractice>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Female</Sex>
+      <Languages count="2">
+        <Language>Polish</Language>
+        <Language>Arabic</Language>
+      </Languages>
+      <Qualifications count="2">
+        <Qualification>
+          <Title>Bachelor of Medicine, Bachelor of Surgery</Title>
+          <Institution>University of Cape Town</Institution>
+          <Country>South Africa</Country>
+          <Year>1997</Year>
+        </Qualification>
+        <Qualification>
+          <Title>Fellowship of the Royal Australasian College of Surgeons</Title>
+          <Country>Australia</Country>
+          <Year>2013</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>HORSHAM</Suburb>
+      <State>VIC</State>
+      <Postcode>3400</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Leila</GivenNames>
+      <FamilyName>Marchetti</FamilyName>
+      <DisplayName>Dr Leila Marchetti</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000038</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2017-08-18</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+      <Registration>
+        <RegistrationType>Specialist</RegistrationType>
+        <Specialty>General practice</Specialty>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Female</Sex>
+      <Languages count="0" />
+      <Qualifications count="2">
+        <Qualification>
+          <Title>Bachelor of Medicine, Bachelor of Surgery</Title>
+          <Institution>University of Edinburgh</Institution>
+          <Country>United Kingdom</Country>
+          <Year>2011</Year>
+        </Qualification>
+        <Qualification>
+          <Title>Fellowship of the Royal Australian College of General Practitioners</Title>
+          <Country>Australia</Country>
+          <Year>2021</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>QUEENSTOWN</Suburb>
+      <State>TAS</State>
+      <Postcode>7467</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Sipho</GivenNames>
+      <FamilyName>Abernethy</FamilyName>
+      <DisplayName>Dr Sipho Abernethy</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000039</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2001-12-16</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Male</Sex>
+      <Languages count="1">
+        <Language>Maori</Language>
+      </Languages>
+      <Qualifications count="1">
+        <Qualification>
+          <Title>Bachelor of Medicine, Bachelor of Surgery</Title>
+          <Institution>University of Edinburgh</Institution>
+          <Country>United Kingdom</Country>
+          <Year>1993</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>KATHERINE</Suburb>
+      <State>NT</State>
+      <Postcode>0850</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Jarrah</GivenNames>
+      <FamilyName>Vukovic</FamilyName>
+      <DisplayName>Dr Jarrah Vukovic</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000040</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2025-07-03</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Male</Sex>
+      <Languages count="0" />
+      <Qualifications count="1">
+        <Qualification>
+          <Title>Bachelor of Medicine, Bachelor of Surgery</Title>
+          <Institution>University of Otago</Institution>
+          <Country>New Zealand</Country>
+          <Year>2017</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>MILDURA</Suburb>
+      <State>VIC</State>
+      <Postcode>3500</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Mr</Title>
+      <GivenNames>Arjun</GivenNames>
+      <FamilyName>Osei</FamilyName>
+      <DisplayName>Mr Arjun Osei</DisplayName>
+    </Name>
+    <Profession>Nurse</Profession>
+    <RegistrationNumber>NMW0009000009</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>1990-06-09</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <Division>Registered nurse (Division 1)</Division>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-05-31</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Male</Sex>
+      <Languages count="2">
+        <Language>Greek</Language>
+        <Language>Afrikaans</Language>
+      </Languages>
+      <Qualifications count="1">
+        <Qualification>
+          <Title>Bachelor of Nursing</Title>
+          <Institution>Deakin University</Institution>
+          <Country>Australia</Country>
+          <Year>1989</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>ALICE SPRINGS</Suburb>
+      <State>NT</State>
+      <Postcode>0870</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Amara</GivenNames>
+      <FamilyName>Ellery</FamilyName>
+      <DisplayName>Dr Amara Ellery</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000041</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>1995-01-18</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Female</Sex>
+      <Languages count="0" />
+      <Qualifications count="1">
+        <Qualification>
+          <Title>Doctor of Medicine</Title>
+          <Institution>University of Queensland</Institution>
+          <Country>Australia</Country>
+          <Year>1994</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>NHULUNBUY</Suburb>
+      <State>NT</State>
+      <Postcode>0880</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Fergus</GivenNames>
+      <FamilyName>Yamaguchi</FamilyName>
+      <DisplayName>Dr Fergus Yamaguchi</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000042</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2003-08-01</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Male</Sex>
+      <Languages count="1">
+        <Language>Maori</Language>
+      </Languages>
+      <Qualifications count="1">
+        <Qualification>
+          <Title>Bachelor of Medicine, Bachelor of Surgery</Title>
+          <Institution>University of Malaya</Institution>
+          <Country>Malaysia</Country>
+          <Year>2000</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>NHULUNBUY</Suburb>
+      <State>NT</State>
+      <Postcode>0880</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Siobhan</GivenNames>
+      <FamilyName>Marchetti</FamilyName>
+      <DisplayName>Dr Siobhan Marchetti</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000043</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2008-10-27</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+      <Registration>
+        <RegistrationType>Specialist</RegistrationType>
+        <Specialty>Surgery</Specialty>
+        <FieldOfSpecialtyPractice>General surgery</FieldOfSpecialtyPractice>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Female</Sex>
+      <Languages count="1">
+        <Language>Hindi</Language>
+      </Languages>
+      <Qualifications count="2">
+        <Qualification>
+          <Title>Bachelor of Medicine, Bachelor of Surgery</Title>
+          <Institution>University of Ibadan</Institution>
+          <Country>Nigeria</Country>
+          <Year>2004</Year>
+        </Qualification>
+        <Qualification>
+          <Title>Fellowship of the Royal Australasian College of Surgeons</Title>
+          <Country>Australia</Country>
+          <Year>2016</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>TENNANT CREEK</Suburb>
+      <State>NT</State>
+      <Postcode>0860</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Mr</Title>
+      <GivenNames>Jarrah</GivenNames>
+      <FamilyName>Ellery</FamilyName>
+      <DisplayName>Mr Jarrah Ellery</DisplayName>
+    </Name>
+    <Profession>Nurse</Profession>
+    <RegistrationNumber>NMW0009000010</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>1987-01-16</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <Division>Registered nurse (Division 1)</Division>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-05-31</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Male</Sex>
+      <Languages count="1">
+        <Language>Spanish</Language>
+      </Languages>
+      <Qualifications count="1">
+        <Qualification>
+          <Title>Bachelor of Nursing</Title>
+          <Institution>Deakin University</Institution>
+          <Country>Australia</Country>
+          <Year>1986</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>COOBER PEDY</Suburb>
+      <State>SA</State>
+      <Postcode>5723</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Anjali</GivenNames>
+      <FamilyName>Lindqvist</FamilyName>
+      <DisplayName>Dr Anjali Lindqvist</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000044</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2014-06-27</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+      <Registration>
+        <RegistrationType>Specialist</RegistrationType>
+        <Specialty>Emergency medicine</Specialty>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Female</Sex>
+      <Languages count="1">
+        <Language>Sinhalese</Language>
+      </Languages>
+      <Qualifications count="2">
+        <Qualification>
+          <Title>Bachelor of Medicine, Bachelor of Surgery</Title>
+          <Institution>University of Cape Town</Institution>
+          <Country>South Africa</Country>
+          <Year>2009</Year>
+        </Qualification>
+        <Qualification>
+          <Title>Fellowship of the Australasian College for Emergency Medicine</Title>
+          <Country>Australia</Country>
+          <Year>2018</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>COOKTOWN</Suburb>
+      <State>QLD</State>
+      <Postcode>4895</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Sipho</GivenNames>
+      <FamilyName>Lindqvist</FamilyName>
+      <DisplayName>Dr Sipho Lindqvist</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000045</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>1993-01-14</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Male</Sex>
+      <Languages count="0" />
+      <Qualifications count="1">
+        <Qualification>
+          <Title>Doctor of Medicine</Title>
+          <Institution>Flinders University</Institution>
+          <Country>Australia</Country>
+          <Year>1992</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>CONDOBOLIN</Suburb>
+      <State>NSW</State>
+      <Postcode>2877</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Leila</GivenNames>
+      <FamilyName>Ngata</FamilyName>
+      <DisplayName>Dr Leila Ngata</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000046</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2014-11-13</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+      <Registration>
+        <RegistrationType>Specialist</RegistrationType>
+        <Specialty>Obstetrics and gynaecology</Specialty>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Female</Sex>
+      <Languages count="1">
+        <Language>Yoruba</Language>
+      </Languages>
+      <Qualifications count="2">
+        <Qualification>
+          <Title>Bachelor of Medicine, Bachelor of Surgery</Title>
+          <Institution>University of the Philippines</Institution>
+          <Country>Philippines</Country>
+          <Year>2011</Year>
+        </Qualification>
+        <Qualification>
+          <Title>Fellowship of the Royal Australian and New Zealand College of Obstetricians and Gynaecologists</Title>
+          <Country>Australia</Country>
+          <Year>2022</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>THURSDAY ISLAND</Suburb>
+      <State>QLD</State>
+      <Postcode>4875</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Anjali</GivenNames>
+      <FamilyName>Yamaguchi</FamilyName>
+      <DisplayName>Dr Anjali Yamaguchi</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000047</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2009-09-05</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Female</Sex>
+      <Languages count="1">
+        <Language>Maori</Language>
+      </Languages>
+      <Qualifications count="1">
+        <Qualification>
+          <Title>Bachelor of Medicine, Bachelor of Surgery</Title>
+          <Institution>University of Otago</Institution>
+          <Country>New Zealand</Country>
+          <Year>2006</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>ROMA</Suburb>
+      <State>QLD</State>
+      <Postcode>4455</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Rafael</GivenNames>
+      <FamilyName>Fairweather</FamilyName>
+      <DisplayName>Dr Rafael Fairweather</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000048</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2005-01-18</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+      <Registration>
+        <RegistrationType>Specialist</RegistrationType>
+        <Specialty>General practice</Specialty>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Male</Sex>
+      <Languages count="0" />
+      <Qualifications count="2">
+        <Qualification>
+          <Title>Bachelor of Medicine/Bachelor of Surgery</Title>
+          <Institution>University of Western Australia</Institution>
+          <Country>Australia</Country>
+          <Year>2004</Year>
+        </Qualification>
+        <Qualification>
+          <Title>Fellowship of the Royal Australian College of General Practitioners</Title>
+          <Country>Australia</Country>
+          <Year>2012</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>SMITHTON</Suburb>
+      <State>TAS</State>
+      <Postcode>7330</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Thandiwe</GivenNames>
+      <FamilyName>Trevaskis</FamilyName>
+      <DisplayName>Dr Thandiwe Trevaskis</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000049</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2025-06-25</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Female</Sex>
+      <Languages count="0" />
+      <Qualifications count="1">
+        <Qualification>
+          <Title>Bachelor of Medicine, Bachelor of Surgery</Title>
+          <Institution>University College Dublin</Institution>
+          <Country>Ireland</Country>
+          <Year>2019</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>COOBER PEDY</Suburb>
+      <State>SA</State>
+      <Postcode>5723</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+  <Practitioner>
+    <Name>
+      <Title>Dr</Title>
+      <GivenNames>Imogen</GivenNames>
+      <FamilyName>Demirci</FamilyName>
+      <DisplayName>Dr Imogen Demirci</DisplayName>
+    </Name>
+    <Profession>Medical Practitioner</Profession>
+    <RegistrationNumber>MED0009000050</RegistrationNumber>
+    <RegistrationStatus>Registered</RegistrationStatus>
+    <Conditions count="0" />
+    <Undertakings count="0" />
+    <Reprimands count="0" />
+    <DateOfFirstRegistration>2020-10-07</DateOfFirstRegistration>
+    <Registrations>
+      <Registration>
+        <RegistrationType>General</RegistrationType>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+      <Registration>
+        <RegistrationType>Specialist</RegistrationType>
+        <Specialty>General practice</Specialty>
+        <RegistrationExpiryDate>2027-09-30</RegistrationExpiryDate>
+        <Conditions count="0" />
+        <Endorsements count="0" />
+        <Notations count="0" />
+        <RegistrationRequirements count="0" />
+      </Registration>
+    </Registrations>
+    <PersonalDetails>
+      <Sex>Female</Sex>
+      <Languages count="0" />
+      <Qualifications count="2">
+        <Qualification>
+          <Title>Bachelor of Medicine, Bachelor of Surgery</Title>
+          <Institution>University of Malaya</Institution>
+          <Country>Malaysia</Country>
+          <Year>2011</Year>
+        </Qualification>
+        <Qualification>
+          <Title>Fellowship of the Royal Australian College of General Practitioners</Title>
+          <Country>Australia</Country>
+          <Year>2026</Year>
+        </Qualification>
+      </Qualifications>
+    </PersonalDetails>
+    <PrincipalPlaceOfPractice>
+      <Suburb>KALGOORLIE</Suburb>
+      <State>WA</State>
+      <Postcode>6430</Postcode>
+      <Country>Australia</Country>
+    </PrincipalPlaceOfPractice>
+  </Practitioner>
+</PractitionerRegister>

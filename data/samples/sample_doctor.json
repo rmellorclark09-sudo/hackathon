@@ -1,0 +1,20 @@
+{
+ "name": "Dr Sample (synthetic rural generalist)",
+ "engagement": "senior",
+ "registration": {"status": "Registered", "type": "Specialist", "conditions": false, "checked_days_ago": 2},
+ "identity_verified": true,
+ "qualifications_verified": true,
+ "indemnity_current": true,
+ "cpd_current": true,
+ "right_to_work": true,
+ "referees": [
+  {"role": "Head of department", "age_months": 7},
+  {"role": "GP peer", "age_months": 3}
+ ],
+ "police_check": {"age_months": 14, "issuer": "ACIC-accredited online provider"},
+ "wwc": {"NSW WWCC": {"expires_in_months": 22}},
+ "immunisation": {"hepatitis_b": true, "mmr": true, "varicella": true, "pertussis_age_months": 130},
+ "cv_longest_unexplained_gap_months": 4,
+ "clinical_hours_12m": 310,
+ "life_support_age_months": 14
+}

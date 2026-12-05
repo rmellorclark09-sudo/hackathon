@@ -1,0 +1,654 @@
+{
+  "generated": "2026-12-05",
+  "source": "MOCK DATA — all persons are synthetic",
+  "doctors": [
+    {
+      "doctor_id": "DOC-001",
+      "registration_number": "MED0009000001",
+      "name": "Dr Lachlan Mokoena",
+      "specialty": "Rural generalist medicine",
+      "college": "ACRRM",
+      "home_state": "QLD",
+      "home_town": "Longreach",
+      "scenario": "clean — all credentials current, ready for fast onboard anywhere",
+      "credentials": [
+        {
+          "credential_type": "ahpra_registration",
+          "status": "verified",
+          "proof_type": "zk_http",
+          "content_hash": "14049b9db0d5eb8a36cc24f8c1bcc6e328f041f2c18c50efac487f80e31376a5",
+          "source": "ahpra.gov.au",
+          "timestamp": "2026-11-28T09:14:00Z",
+          "valid_until": "2027-09-30",
+          "details": {
+            "registration_type": "General + Specialist",
+            "conditions": "none"
+          },
+          "simulated": true
+        },
+        {
+          "credential_type": "national_police_check",
+          "status": "verified",
+          "proof_type": "pdf_signature",
+          "content_hash": "38425caa9744e3635c0c98fef298f626b5adb347db191a90b2a851cb45c1e05d",
+          "source": "afp.gov.au",
+          "timestamp": "2026-10-15T14:30:00Z",
+          "valid_until": "2027-10-15",
+          "details": {
+            "result": "No disclosable outcomes"
+          },
+          "simulated": true
+        },
+        {
+          "credential_type": "wwcc",
+          "status": "verified",
+          "proof_type": "pdf_signature",
+          "content_hash": "85d3df47d13eb8dd254dd010ffae0839409813c1e074544dc3f735ba9860900a",
+          "source": "Blue Card Services QLD",
+          "timestamp": "2026-10-01T10:00:00Z",
+          "valid_until": "2029-08-01",
+          "details": {
+            "card_type": "Blue Card",
+            "clearance": "positive"
+          },
+          "simulated": true
+        },
+        {
+          "credential_type": "professional_indemnity",
+          "status": "verified",
+          "proof_type": "pdf_signature",
+          "content_hash": "eccb2fae9c32a113563b023e245e8c340bde82c69af587c68846af1497143af0",
+          "source": "MDA National",
+          "timestamp": "2026-10-01T08:00:00Z",
+          "valid_until": "2027-06-30",
+          "details": {
+            "cover_type": "Full medical indemnity",
+            "scope": "General practice, rural generalist"
+          },
+          "simulated": true
+        },
+        {
+          "credential_type": "qualifications",
+          "status": "verified",
+          "proof_type": "hash_only",
+          "content_hash": "abffd87ea1aa4df2683682592eba2177eddbfc38598d388653ff625005522b62",
+          "source": "James Cook University",
+          "timestamp": "2026-06-15T12:00:00Z",
+          "valid_until": null,
+          "details": {
+            "degree": "MBBS",
+            "year": 2008
+          },
+          "simulated": true
+        },
+        {
+          "credential_type": "specialist_qualification",
+          "status": "verified",
+          "proof_type": "hash_only",
+          "content_hash": "022a1ea1fb31a2ac20b3705b20683ba11969ef4d92d6d78d1abf24481a158c8b",
+          "source": "ACRRM",
+          "timestamp": "2026-06-15T12:00:00Z",
+          "valid_until": null,
+          "details": {
+            "fellowship": "FACRRM",
+            "year": 2015
+          },
+          "simulated": true
+        },
+        {
+          "credential_type": "immunisation_record",
+          "status": "verified",
+          "proof_type": "pdf_signature",
+          "content_hash": "ba78b7711b513badf29f3ddc7f89e8a72f3126974dcaae695e99eb585e8dfad6",
+          "source": "Australian Immunisation Register",
+          "timestamp": "2026-11-01T09:00:00Z",
+          "valid_until": "2027-09-01",
+          "details": {
+            "vaccines": [
+              "Hep B",
+              "Influenza 2026",
+              "COVID booster",
+              "MMR",
+              "Varicella"
+            ]
+          },
+          "simulated": true
+        },
+        {
+          "credential_type": "cpd_statement",
+          "status": "verified",
+          "proof_type": "pdf_signature",
+          "content_hash": "28940a771fc7b2784c9868737625c2100f1d396094c1904e0e06d17eb41e54cb",
+          "source": "ACRRM",
+          "timestamp": "2026-11-01T10:00:00Z",
+          "valid_until": "2027-11-01",
+          "details": {
+            "triennium": "2024–2026",
+            "compliant": true
+          },
+          "simulated": true
+        }
+      ]
+    },
+    {
+      "doctor_id": "DOC-002",
+      "registration_number": "MED0009000002",
+      "name": "Dr Priya Marchetti",
+      "specialty": "General practice",
+      "college": "RACGP",
+      "home_state": "NSW",
+      "home_town": "Sydney",
+      "scenario": "conditions — has prescribing restriction on registration, police check expiring soon",
+      "credentials": [
+        {
+          "credential_type": "ahpra_registration",
+          "status": "verified_with_conditions",
+          "proof_type": "zk_http",
+          "content_hash": "bc334917ffe68630bfa412545b1bd440da05f8d59e911318dd112ab25bded47c",
+          "source": "ahpra.gov.au",
+          "timestamp": "2026-11-25T11:00:00Z",
+          "valid_until": "2027-09-30",
+          "details": {
+            "registration_type": "General",
+            "conditions": "Must not prescribe, supply or administer Schedule 8 medicines"
+          },
+          "simulated": true
+        },
+        {
+          "credential_type": "national_police_check",
+          "status": "expiring_soon",
+          "proof_type": "pdf_signature",
+          "content_hash": "614d362bd8b9bb0c2011af77177ebb55d055aaab52fc25c7c5787eb50e5e916b",
+          "source": "afp.gov.au",
+          "timestamp": "2025-12-20T14:00:00Z",
+          "valid_until": "2026-12-20",
+          "details": {
+            "result": "No disclosable outcomes"
+          },
+          "simulated": true
+        },
+        {
+          "credential_type": "wwcc",
+          "status": "verified",
+          "proof_type": "pdf_signature",
+          "content_hash": "6b1684972a929d3c0a5363451471f50cbbdf838bcfe201f284bc1493e2320825",
+          "source": "Office of the Children's Guardian NSW",
+          "timestamp": "2026-03-10T09:00:00Z",
+          "valid_until": "2031-03-10",
+          "details": {
+            "clearance_number": "WWCC0012345",
+            "clearance": "cleared"
+          },
+          "simulated": true
+        },
+        {
+          "credential_type": "professional_indemnity",
+          "status": "verified",
+          "proof_type": "pdf_signature",
+          "content_hash": "02dadaefa6a1dfdeda86df7757c9d10148b31e8a07b2b44c02c0b4f29c298efd",
+          "source": "Avant Mutual",
+          "timestamp": "2026-07-01T08:00:00Z",
+          "valid_until": "2027-06-30",
+          "details": {
+            "cover_type": "Full medical indemnity",
+            "scope": "General practice"
+          },
+          "simulated": true
+        },
+        {
+          "credential_type": "qualifications",
+          "status": "verified",
+          "proof_type": "hash_only",
+          "content_hash": "3d777bc04e18573dad5eee264763b2e79eb8cf5079b36213c607c96fbd4691f4",
+          "source": "University of Sydney",
+          "timestamp": "2026-06-01T12:00:00Z",
+          "valid_until": null,
+          "details": {
+            "degree": "MBBS",
+            "year": 2012
+          },
+          "simulated": true
+        },
+        {
+          "credential_type": "immunisation_record",
+          "status": "verified",
+          "proof_type": "pdf_signature",
+          "content_hash": "7e40127f3adb52aa5aec61aceff264948f8f2cad2735ec818293e2a585557c88",
+          "source": "Australian Immunisation Register",
+          "timestamp": "2026-04-15T10:00:00Z",
+          "valid_until": "2027-04-15",
+          "details": {
+            "vaccines": [
+              "Hep B",
+              "Influenza 2026",
+              "COVID booster",
+              "MMR"
+            ]
+          },
+          "simulated": true
+        },
+        {
+          "credential_type": "cpd_statement",
+          "status": "not_submitted",
+          "proof_type": null,
+          "content_hash": null,
+          "source": null,
+          "timestamp": null,
+          "valid_until": null,
+          "details": null,
+          "simulated": true
+        }
+      ]
+    },
+    {
+      "doctor_id": "DOC-003",
+      "registration_number": "MED0009000005",
+      "name": "Dr Tariq Whitfield",
+      "specialty": "Emergency medicine",
+      "college": "ACEM",
+      "home_state": "VIC",
+      "home_town": "Melbourne",
+      "scenario": "locum — fully credentialled, applying to multiple rural sites simultaneously",
+      "credentials": [
+        {
+          "credential_type": "ahpra_registration",
+          "status": "verified",
+          "proof_type": "zk_http",
+          "content_hash": "c0af52fd0014b984668d2ab151aef2a011c11e59cf1e77b0f16ac1624d7cf144",
+          "source": "ahpra.gov.au",
+          "timestamp": "2026-12-01T08:00:00Z",
+          "valid_until": "2027-09-30",
+          "details": {
+            "registration_type": "Specialist",
+            "conditions": "none"
+          },
+          "simulated": true
+        },
+        {
+          "credential_type": "national_police_check",
+          "status": "verified",
+          "proof_type": "pdf_signature",
+          "content_hash": "0ef3ddf853576ba57427acfe9ed5d942be3adde1572f05f843441ec1995db712",
+          "source": "afp.gov.au",
+          "timestamp": "2026-11-01T12:00:00Z",
+          "valid_until": "2027-11-01",
+          "details": {
+            "result": "No disclosable outcomes"
+          },
+          "simulated": true
+        },
+        {
+          "credential_type": "wwcc",
+          "status": "verified",
+          "proof_type": "pdf_signature",
+          "content_hash": "825cbfa26f7db298730efb2cddfd6b6e42c14cfd8057c4ffd8cd7925b77fdcb8",
+          "source": "Department of Justice VIC",
+          "timestamp": "2026-10-20T08:00:00Z",
+          "valid_until": "2031-05-20",
+          "details": {
+            "clearance": "cleared"
+          },
+          "simulated": true
+        },
+        {
+          "credential_type": "professional_indemnity",
+          "status": "verified",
+          "proof_type": "pdf_signature",
+          "content_hash": "8284c304279c4ae292330ecd6c2518146a593c5851fe01d25c36e79854062df6",
+          "source": "MIGA",
+          "timestamp": "2026-12-01T07:00:00Z",
+          "valid_until": "2027-06-30",
+          "details": {
+            "cover_type": "Full medical indemnity",
+            "scope": "Emergency medicine, locum"
+          },
+          "simulated": true
+        },
+        {
+          "credential_type": "qualifications",
+          "status": "verified",
+          "proof_type": "hash_only",
+          "content_hash": "a93794ed94716483d71452766f096a1acdd28c423c03c86859a9319baab9c2c1",
+          "source": "Monash University",
+          "timestamp": "2026-11-01T11:00:00Z",
+          "valid_until": null,
+          "details": {
+            "degree": "MBBS (Hons)",
+            "year": 2010
+          },
+          "simulated": true
+        },
+        {
+          "credential_type": "specialist_qualification",
+          "status": "verified",
+          "proof_type": "hash_only",
+          "content_hash": "c85db65909989a6c1f853ff753f8fe21a6b97bc9b2c1f717dccc93c937ef1609",
+          "source": "ACEM",
+          "timestamp": "2026-11-01T11:00:00Z",
+          "valid_until": null,
+          "details": {
+            "fellowship": "FACEM",
+            "year": 2016
+          },
+          "simulated": true
+        },
+        {
+          "credential_type": "immunisation_record",
+          "status": "verified",
+          "proof_type": "pdf_signature",
+          "content_hash": "4cc97a0848f0015df3aa770a58981a72dace0857ccc9719049e44e966309f1c9",
+          "source": "Australian Immunisation Register",
+          "timestamp": "2026-10-01T09:00:00Z",
+          "valid_until": "2027-10-01",
+          "details": {
+            "vaccines": [
+              "Hep B",
+              "Influenza 2026",
+              "COVID booster",
+              "MMR",
+              "Varicella"
+            ]
+          },
+          "simulated": true
+        },
+        {
+          "credential_type": "cpd_statement",
+          "status": "verified",
+          "proof_type": "pdf_signature",
+          "content_hash": "2c5471a344127d12ff92d1df1190ec830d9105e8a8a0725e1d8c1c39fcacf5fd",
+          "source": "ACEM",
+          "timestamp": "2026-11-15T10:00:00Z",
+          "valid_until": "2027-11-15",
+          "details": {
+            "triennium": "2024–2026",
+            "compliant": true
+          },
+          "simulated": true
+        }
+      ]
+    },
+    {
+      "doctor_id": "DOC-004",
+      "registration_number": "MED0009000008",
+      "name": "Dr Amelia Nguyen-Clarke",
+      "specialty": "Anaesthetics",
+      "college": "ANZCA",
+      "home_state": "SA",
+      "home_town": "Adelaide",
+      "scenario": "expired police check — everything else current, blocked on one document",
+      "credentials": [
+        {
+          "credential_type": "ahpra_registration",
+          "status": "verified",
+          "proof_type": "zk_http",
+          "content_hash": "92d60381cf1ffa0a9ec000ee51f11e9cefd2c6b6bcb04857e96aea7dd6743f4f",
+          "source": "ahpra.gov.au",
+          "timestamp": "2026-11-20T09:00:00Z",
+          "valid_until": "2027-09-30",
+          "details": {
+            "registration_type": "Specialist",
+            "conditions": "none"
+          },
+          "simulated": true
+        },
+        {
+          "credential_type": "national_police_check",
+          "status": "expired",
+          "proof_type": "pdf_signature",
+          "content_hash": "eb1b1842db5ace2b9bf03c14815322cb3824ee86ee42cdb9f01e26301f6ea3ee",
+          "source": "afp.gov.au",
+          "timestamp": "2025-06-15T14:00:00Z",
+          "valid_until": "2026-06-15",
+          "details": {
+            "result": "No disclosable outcomes",
+            "note": "EXPIRED — renewal required"
+          },
+          "simulated": true
+        },
+        {
+          "credential_type": "wwcc",
+          "status": "verified",
+          "proof_type": "pdf_signature",
+          "content_hash": "d53d44e60d507b1b358e5e99d889b257f9d5ac15134383a420bebeabe492837f",
+          "source": "DHS Screening Unit SA",
+          "timestamp": "2026-02-01T09:00:00Z",
+          "valid_until": "2031-02-01",
+          "details": {
+            "clearance": "cleared"
+          },
+          "simulated": true
+        },
+        {
+          "credential_type": "professional_indemnity",
+          "status": "verified",
+          "proof_type": "pdf_signature",
+          "content_hash": "2c22ebec08ef827306031270cc9bc4c5ae55e63bde1e231d786a4345a475aa40",
+          "source": "Avant Mutual",
+          "timestamp": "2026-07-01T08:00:00Z",
+          "valid_until": "2027-06-30",
+          "details": {
+            "cover_type": "Full medical indemnity",
+            "scope": "Anaesthetics"
+          },
+          "simulated": true
+        },
+        {
+          "credential_type": "qualifications",
+          "status": "verified",
+          "proof_type": "hash_only",
+          "content_hash": "36c334bef70af01eb518d57f1c36938d177db5d0552dac7e736b60fee081fc9c",
+          "source": "University of Adelaide",
+          "timestamp": "2026-06-01T12:00:00Z",
+          "valid_until": null,
+          "details": {
+            "degree": "MBBS",
+            "year": 2011
+          },
+          "simulated": true
+        },
+        {
+          "credential_type": "specialist_qualification",
+          "status": "verified",
+          "proof_type": "hash_only",
+          "content_hash": "9ff40d7c2add823af5c2011d958507eeb1b100b4cf03ab1d39e22740c77befce",
+          "source": "ANZCA",
+          "timestamp": "2026-06-01T12:00:00Z",
+          "valid_until": null,
+          "details": {
+            "fellowship": "FANZCA",
+            "year": 2018
+          },
+          "simulated": true
+        },
+        {
+          "credential_type": "immunisation_record",
+          "status": "verified",
+          "proof_type": "pdf_signature",
+          "content_hash": "70afc121363d6a53479223dbf4eefad5b0e2eff24a04233215e7f3161e97fae6",
+          "source": "Australian Immunisation Register",
+          "timestamp": "2026-09-01T09:00:00Z",
+          "valid_until": "2027-09-01",
+          "details": {
+            "vaccines": [
+              "Hep B",
+              "Influenza 2026",
+              "COVID booster",
+              "MMR",
+              "Varicella"
+            ]
+          },
+          "simulated": true
+        },
+        {
+          "credential_type": "cpd_statement",
+          "status": "verified",
+          "proof_type": "pdf_signature",
+          "content_hash": "c2df6b0f18738ba6fe1facfeda67ca1cbe0ea7a8481420c82117d4668b07728a",
+          "source": "ANZCA",
+          "timestamp": "2026-10-01T10:00:00Z",
+          "valid_until": "2027-10-01",
+          "details": {
+            "triennium": "2024–2026",
+            "compliant": true
+          },
+          "simulated": true
+        }
+      ]
+    },
+    {
+      "doctor_id": "DOC-005",
+      "registration_number": "MED0009000010",
+      "name": "Dr Owen Baxter",
+      "specialty": "General practice",
+      "college": "RACGP",
+      "home_state": "WA",
+      "home_town": "Perth",
+      "scenario": "new grad — limited registration, missing several credentials, needs supervised practice",
+      "credentials": [
+        {
+          "credential_type": "ahpra_registration",
+          "status": "verified_with_conditions",
+          "proof_type": "zk_http",
+          "content_hash": "be17f74b79de7c72d1ac1e5efcb62fbdb11ba857fdecfc30ce182968066c42fb",
+          "source": "ahpra.gov.au",
+          "timestamp": "2026-12-01T09:00:00Z",
+          "valid_until": "2027-09-30",
+          "details": {
+            "registration_type": "Provisional",
+            "conditions": "Must practise under supervision of an approved medical practitioner"
+          },
+          "simulated": true
+        },
+        {
+          "credential_type": "national_police_check",
+          "status": "verified",
+          "proof_type": "pdf_signature",
+          "content_hash": "0e644d75e522cb405a5b25bf9f216541c00f7af17e87ab8355f676137ff17d7d",
+          "source": "afp.gov.au",
+          "timestamp": "2026-11-15T14:00:00Z",
+          "valid_until": "2027-11-15",
+          "details": {
+            "result": "No disclosable outcomes"
+          },
+          "simulated": true
+        },
+        {
+          "credential_type": "wwcc",
+          "status": "not_submitted",
+          "proof_type": null,
+          "content_hash": null,
+          "source": null,
+          "timestamp": null,
+          "valid_until": null,
+          "details": null,
+          "simulated": true
+        },
+        {
+          "credential_type": "professional_indemnity",
+          "status": "verified",
+          "proof_type": "pdf_signature",
+          "content_hash": "77efad553e2b5aeac6aa9add1cd83da62aa9ef57f7bc467993bc9743a808b402",
+          "source": "MDA National",
+          "timestamp": "2026-11-01T08:00:00Z",
+          "valid_until": "2027-06-30",
+          "details": {
+            "cover_type": "Full medical indemnity",
+            "scope": "General practice — supervised"
+          },
+          "simulated": true
+        },
+        {
+          "credential_type": "qualifications",
+          "status": "verified",
+          "proof_type": "hash_only",
+          "content_hash": "bc3cb34a0925f42f916ece93c442be9cc99b0b1ca28da9520d5ade6908b88279",
+          "source": "University of Western Australia",
+          "timestamp": "2026-11-20T12:00:00Z",
+          "valid_until": null,
+          "details": {
+            "degree": "MD",
+            "year": 2026
+          },
+          "simulated": true
+        },
+        {
+          "credential_type": "immunisation_record",
+          "status": "not_submitted",
+          "proof_type": null,
+          "content_hash": null,
+          "source": null,
+          "timestamp": null,
+          "valid_until": null,
+          "details": null,
+          "simulated": true
+        },
+        {
+          "credential_type": "cpd_statement",
+          "status": "not_applicable",
+          "proof_type": null,
+          "content_hash": null,
+          "source": null,
+          "timestamp": null,
+          "valid_until": null,
+          "details": {
+            "note": "Not required for provisional registrants in first year"
+          },
+          "simulated": true
+        }
+      ]
+    },
+    {
+      "doctor_id": "DOC-006",
+      "registration_number": "MED0009000013",
+      "name": "Dr Sienna Kamau",
+      "specialty": "Obstetrics and gynaecology",
+      "college": "RANZCOG",
+      "home_state": "NT",
+      "home_town": "Darwin",
+      "scenario": "suspended — registration suspended, should be blocked from onboarding",
+      "credentials": [
+        {
+          "credential_type": "ahpra_registration",
+          "status": "suspended",
+          "proof_type": "zk_http",
+          "content_hash": "1a99f96c418cbdd1d1ea8eb7431e9f87f8f71f2175c4030ec9cdd31a2ada7c0a",
+          "source": "ahpra.gov.au",
+          "timestamp": "2026-12-02T10:00:00Z",
+          "valid_until": null,
+          "details": {
+            "registration_type": "Specialist",
+            "conditions": "Registration suspended — not permitted to practise"
+          },
+          "simulated": true
+        },
+        {
+          "credential_type": "national_police_check",
+          "status": "verified",
+          "proof_type": "pdf_signature",
+          "content_hash": "92d9807c0b5b6657ea8aa1518e93791566d31bff3f08eb103d68295edb89f5c5",
+          "source": "afp.gov.au",
+          "timestamp": "2026-08-01T14:00:00Z",
+          "valid_until": "2027-08-01",
+          "details": {
+            "result": "No disclosable outcomes"
+          },
+          "simulated": true
+        },
+        {
+          "credential_type": "professional_indemnity",
+          "status": "verified",
+          "proof_type": "pdf_signature",
+          "content_hash": "bb22e42511163869efd88c1fd30fd34cf2b4f4a02c882770f4f7f89a75bed8d6",
+          "source": "Avant Mutual",
+          "timestamp": "2026-07-01T08:00:00Z",
+          "valid_until": "2027-06-30",
+          "details": {
+            "cover_type": "Full medical indemnity",
+            "scope": "O&G"
+          },
+          "simulated": true
+        }
+      ]
+    }
+  ]
+}

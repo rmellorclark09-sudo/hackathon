@@ -1,0 +1,2137 @@
+{
+ "schema": "credos.gaps.v1",
+ "core_requirements": [
+  "REF",
+  "TERM",
+  "TEMP",
+  "NPC",
+  "WWC",
+  "IMM",
+  "CV",
+  "TRAIN",
+  "MUTUAL",
+  "SYSTEM"
+ ],
+ "jurisdiction_grid": {
+  "AU": {
+   "REF": "ok",
+   "TERM": "ok",
+   "TEMP": "ok",
+   "NPC": "ok",
+   "WWC": "ok",
+   "IMM": "none",
+   "CV": "ok",
+   "TRAIN": "none",
+   "MUTUAL": "ok",
+   "SYSTEM": "none"
+  },
+  "NSW": {
+   "REF": "ok",
+   "TERM": "weak",
+   "TEMP": "not_found",
+   "NPC": "ok",
+   "WWC": "ok",
+   "IMM": "ok",
+   "CV": "national_only",
+   "TRAIN": "ok",
+   "MUTUAL": "ok",
+   "SYSTEM": "ok"
+  },
+  "QLD": {
+   "REF": "weak",
+   "TERM": "ok",
+   "TEMP": "ok",
+   "NPC": "ok",
+   "WWC": "ok",
+   "IMM": "ok",
+   "CV": "weak",
+   "TRAIN": "none",
+   "MUTUAL": "ok",
+   "SYSTEM": "none"
+  },
+  "VIC": {
+   "REF": "ok",
+   "TERM": "ok",
+   "TEMP": "not_found",
+   "NPC": "ok",
+   "WWC": "ok",
+   "IMM": "ok",
+   "CV": "ok",
+   "TRAIN": "none",
+   "MUTUAL": "ok",
+   "SYSTEM": "none"
+  },
+  "WA": {
+   "REF": "weak",
+   "TERM": "weak",
+   "TEMP": "weak",
+   "NPC": "weak",
+   "WWC": "ok",
+   "IMM": "none",
+   "CV": "weak",
+   "TRAIN": "none",
+   "MUTUAL": "weak",
+   "SYSTEM": "ok"
+  },
+  "SA": {
+   "REF": "not_found",
+   "TERM": "not_found",
+   "TEMP": "not_found",
+   "NPC": "national_only",
+   "WWC": "ok",
+   "IMM": "none",
+   "CV": "national_only",
+   "TRAIN": "ok",
+   "MUTUAL": "national_only",
+   "SYSTEM": "ok"
+  },
+  "TAS": {
+   "REF": "not_found",
+   "TERM": "ok",
+   "TEMP": "not_found",
+   "NPC": "national_only",
+   "WWC": "ok",
+   "IMM": "none",
+   "CV": "national_only",
+   "TRAIN": "none",
+   "MUTUAL": "national_only",
+   "SYSTEM": "not_found"
+  },
+  "NT": {
+   "REF": "not_found",
+   "TERM": "not_found",
+   "TEMP": "national_only",
+   "NPC": "weak",
+   "WWC": "weak",
+   "IMM": "weak",
+   "CV": "national_only",
+   "TRAIN": "none",
+   "MUTUAL": "national_only",
+   "SYSTEM": "none"
+  },
+  "ACT": {
+   "REF": "ok",
+   "TERM": "ok",
+   "TEMP": "ok",
+   "NPC": "ok",
+   "WWC": "ok",
+   "IMM": "ok",
+   "CV": "ok",
+   "TRAIN": "none",
+   "MUTUAL": "ok",
+   "SYSTEM": "none"
+  }
+ },
+ "grid_rows_use": {
+  "AU": "AU",
+  "NSW": "NSW",
+  "QLD": "QLD",
+  "VIC": "VIC",
+  "WA": "WA-WACHS",
+  "SA": "SA",
+  "TAS": "TAS-THS",
+  "NT": "NT-HEALTH",
+  "ACT": "ACT-CHS"
+ },
+ "grid_legend": {
+  "ok": "state or local rule read in the official text",
+  "weak": "rule rests on an older, local or third-party document",
+  "national_only": "only national guidance applies",
+  "not_found": "looked for, no public rule found",
+  "none": "no rule captured"
+ },
+ "counts": {
+  "rules": 133,
+  "by_evidence": {
+   "verified": 112,
+   "secondary": 25,
+   "not_found": 10,
+   "anecdotal": 2
+  },
+  "rules_without_machine_threshold": 76,
+  "health_services_with_no_local_document": 21,
+  "health_services": 24,
+  "localities_on_a_boundary": 650,
+  "localities": 18050,
+  "rules_ever_refreshed": 0
+ },
+ "blind_spots": [
+  "Doctors only: nurses, midwives and allied health are not covered.",
+  "Public health services only: private hospitals, Aboriginal community-controlled services and GP clinics are not covered, apart from two NT locum programs.",
+  "Victoria is covered at state level plus Grampians Health; its other rural health services are not listed.",
+  "Mandatory training module lists and the exact vaccine lists for NSW, VIC, WA, SA, TAS and NT are not captured.",
+  "Overseas-trained doctor steps (supervision levels, visa conditions) are not captured.",
+  "Fees, processing times and the application forms themselves are not captured.",
+  "Health service boundaries are approximated by nearest hospital town."
+ ],
+ "locations": [
+  {
+   "location_id": "AU",
+   "location": "Australia (national guidance)",
+   "level": "national",
+   "high": 0,
+   "medium": 3,
+   "low": 1,
+   "gaps": [
+    {
+     "code": "no_rule",
+     "requirement_id": "IMM",
+     "severity": "medium",
+     "detail": "Immunisation / vaccine-preventable disease evidence: no rule captured at any level."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "TRAIN",
+     "severity": "medium",
+     "detail": "Mandatory training and orientation: no rule captured at any level."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "SYSTEM",
+     "severity": "medium",
+     "detail": "Credentialling system of record: no rule captured at any level."
+    },
+    {
+     "code": "never_refreshed",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "Sources have not been re-read since the research date; run refresh_sources.py."
+    }
+   ]
+  },
+  {
+   "location_id": "NSW",
+   "location": "NSW Health",
+   "level": "jurisdiction",
+   "high": 1,
+   "medium": 2,
+   "low": 1,
+   "gaps": [
+    {
+     "code": "weak_evidence",
+     "requirement_id": "TERM",
+     "severity": "medium",
+     "detail": "Credentialling period (senior medical): secondary evidence, source dated current (R036)."
+    },
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "TEMP",
+     "severity": "high",
+     "detail": "Temporary / interim credentialling: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "CV",
+     "severity": "medium",
+     "detail": "Curriculum vitae and gap explanation: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "never_refreshed",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "Sources have not been re-read since the research date; run refresh_sources.py."
+    }
+   ]
+  },
+  {
+   "location_id": "NSW-FWLHD",
+   "location": "Far West Local Health District",
+   "level": "health_service",
+   "high": 1,
+   "medium": 3,
+   "low": 2,
+   "gaps": [
+    {
+     "code": "no_local_policy_read",
+     "requirement_id": null,
+     "severity": "medium",
+     "detail": "No Far West Local Health District document was read; every rule here is inherited from NSW or national guidance."
+    },
+    {
+     "code": "location_unverified",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "This health service was listed from general knowledge, not from an official list."
+    },
+    {
+     "code": "weak_evidence",
+     "requirement_id": "TERM",
+     "severity": "medium",
+     "detail": "Credentialling period (senior medical): secondary evidence, source dated current (R036)."
+    },
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "TEMP",
+     "severity": "high",
+     "detail": "Temporary / interim credentialling: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "CV",
+     "severity": "medium",
+     "detail": "Curriculum vitae and gap explanation: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "never_refreshed",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "Sources have not been re-read since the research date; run refresh_sources.py."
+    }
+   ]
+  },
+  {
+   "location_id": "NSW-WNSWLHD",
+   "location": "Western NSW Local Health District",
+   "level": "health_service",
+   "high": 1,
+   "medium": 3,
+   "low": 2,
+   "gaps": [
+    {
+     "code": "no_local_policy_read",
+     "requirement_id": null,
+     "severity": "medium",
+     "detail": "No Western NSW Local Health District document was read; every rule here is inherited from NSW or national guidance."
+    },
+    {
+     "code": "location_unverified",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "This health service was listed from general knowledge, not from an official list."
+    },
+    {
+     "code": "weak_evidence",
+     "requirement_id": "TERM",
+     "severity": "medium",
+     "detail": "Credentialling period (senior medical): secondary evidence, source dated current (R036)."
+    },
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "TEMP",
+     "severity": "high",
+     "detail": "Temporary / interim credentialling: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "CV",
+     "severity": "medium",
+     "detail": "Curriculum vitae and gap explanation: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "never_refreshed",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "Sources have not been re-read since the research date; run refresh_sources.py."
+    }
+   ]
+  },
+  {
+   "location_id": "NSW-MLHD",
+   "location": "Murrumbidgee Local Health District",
+   "level": "health_service",
+   "high": 1,
+   "medium": 3,
+   "low": 2,
+   "gaps": [
+    {
+     "code": "no_local_policy_read",
+     "requirement_id": null,
+     "severity": "medium",
+     "detail": "No Murrumbidgee Local Health District document was read; every rule here is inherited from NSW or national guidance."
+    },
+    {
+     "code": "location_unverified",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "This health service was listed from general knowledge, not from an official list."
+    },
+    {
+     "code": "weak_evidence",
+     "requirement_id": "TERM",
+     "severity": "medium",
+     "detail": "Credentialling period (senior medical): secondary evidence, source dated current (R036)."
+    },
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "TEMP",
+     "severity": "high",
+     "detail": "Temporary / interim credentialling: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "CV",
+     "severity": "medium",
+     "detail": "Curriculum vitae and gap explanation: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "never_refreshed",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "Sources have not been re-read since the research date; run refresh_sources.py."
+    }
+   ]
+  },
+  {
+   "location_id": "NSW-SNSWLHD",
+   "location": "Southern NSW Local Health District",
+   "level": "health_service",
+   "high": 1,
+   "medium": 3,
+   "low": 2,
+   "gaps": [
+    {
+     "code": "no_local_policy_read",
+     "requirement_id": null,
+     "severity": "medium",
+     "detail": "No Southern NSW Local Health District document was read; every rule here is inherited from NSW or national guidance."
+    },
+    {
+     "code": "location_unverified",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "This health service was listed from general knowledge, not from an official list."
+    },
+    {
+     "code": "weak_evidence",
+     "requirement_id": "TERM",
+     "severity": "medium",
+     "detail": "Credentialling period (senior medical): secondary evidence, source dated current (R036)."
+    },
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "TEMP",
+     "severity": "high",
+     "detail": "Temporary / interim credentialling: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "CV",
+     "severity": "medium",
+     "detail": "Curriculum vitae and gap explanation: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "never_refreshed",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "Sources have not been re-read since the research date; run refresh_sources.py."
+    }
+   ]
+  },
+  {
+   "location_id": "NSW-NNSWLHD",
+   "location": "Northern NSW Local Health District",
+   "level": "health_service",
+   "high": 1,
+   "medium": 3,
+   "low": 2,
+   "gaps": [
+    {
+     "code": "no_local_policy_read",
+     "requirement_id": null,
+     "severity": "medium",
+     "detail": "No Northern NSW Local Health District document was read; every rule here is inherited from NSW or national guidance."
+    },
+    {
+     "code": "location_unverified",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "This health service was listed from general knowledge, not from an official list."
+    },
+    {
+     "code": "weak_evidence",
+     "requirement_id": "TERM",
+     "severity": "medium",
+     "detail": "Credentialling period (senior medical): secondary evidence, source dated current (R036)."
+    },
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "TEMP",
+     "severity": "high",
+     "detail": "Temporary / interim credentialling: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "CV",
+     "severity": "medium",
+     "detail": "Curriculum vitae and gap explanation: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "never_refreshed",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "Sources have not been re-read since the research date; run refresh_sources.py."
+    }
+   ]
+  },
+  {
+   "location_id": "NSW-MNCLHD",
+   "location": "Mid North Coast Local Health District",
+   "level": "health_service",
+   "high": 1,
+   "medium": 3,
+   "low": 2,
+   "gaps": [
+    {
+     "code": "no_local_policy_read",
+     "requirement_id": null,
+     "severity": "medium",
+     "detail": "No Mid North Coast Local Health District document was read; every rule here is inherited from NSW or national guidance."
+    },
+    {
+     "code": "location_unverified",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "This health service was listed from general knowledge, not from an official list."
+    },
+    {
+     "code": "weak_evidence",
+     "requirement_id": "TERM",
+     "severity": "medium",
+     "detail": "Credentialling period (senior medical): secondary evidence, source dated current (R036)."
+    },
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "TEMP",
+     "severity": "high",
+     "detail": "Temporary / interim credentialling: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "CV",
+     "severity": "medium",
+     "detail": "Curriculum vitae and gap explanation: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "never_refreshed",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "Sources have not been re-read since the research date; run refresh_sources.py."
+    }
+   ]
+  },
+  {
+   "location_id": "NSW-HNELHD",
+   "location": "Hunter New England Local Health District",
+   "level": "health_service",
+   "high": 1,
+   "medium": 3,
+   "low": 2,
+   "gaps": [
+    {
+     "code": "no_local_policy_read",
+     "requirement_id": null,
+     "severity": "medium",
+     "detail": "No Hunter New England Local Health District document was read; every rule here is inherited from NSW or national guidance."
+    },
+    {
+     "code": "location_unverified",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "This health service was listed from general knowledge, not from an official list."
+    },
+    {
+     "code": "weak_evidence",
+     "requirement_id": "TERM",
+     "severity": "medium",
+     "detail": "Credentialling period (senior medical): secondary evidence, source dated current (R036)."
+    },
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "TEMP",
+     "severity": "high",
+     "detail": "Temporary / interim credentialling: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "CV",
+     "severity": "medium",
+     "detail": "Curriculum vitae and gap explanation: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "never_refreshed",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "Sources have not been re-read since the research date; run refresh_sources.py."
+    }
+   ]
+  },
+  {
+   "location_id": "QLD",
+   "location": "Queensland Health",
+   "level": "jurisdiction",
+   "high": 0,
+   "medium": 4,
+   "low": 1,
+   "gaps": [
+    {
+     "code": "weak_evidence",
+     "requirement_id": "REF",
+     "severity": "medium",
+     "detail": "Referee reports (new applications): secondary evidence, source dated Jun 2014 (R055)."
+    },
+    {
+     "code": "weak_evidence",
+     "requirement_id": "CV",
+     "severity": "medium",
+     "detail": "Curriculum vitae and gap explanation (all): secondary evidence, source dated Jun 2014 (R057)."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "TRAIN",
+     "severity": "medium",
+     "detail": "Mandatory training and orientation: no rule captured at any level."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "SYSTEM",
+     "severity": "medium",
+     "detail": "Credentialling system of record: no rule captured at any level."
+    },
+    {
+     "code": "never_refreshed",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "Sources have not been re-read since the research date; run refresh_sources.py."
+    }
+   ]
+  },
+  {
+   "location_id": "QLD-DOH-ORRH",
+   "location": "Department of Health credentialing committee (Office of Rural and Remote Health)",
+   "level": "program",
+   "high": 0,
+   "medium": 4,
+   "low": 1,
+   "gaps": [
+    {
+     "code": "weak_evidence",
+     "requirement_id": "REF",
+     "severity": "medium",
+     "detail": "Referee reports (new applications): secondary evidence, source dated Jun 2014 (R055)."
+    },
+    {
+     "code": "weak_evidence",
+     "requirement_id": "CV",
+     "severity": "medium",
+     "detail": "Curriculum vitae and gap explanation (all): secondary evidence, source dated Jun 2014 (R057)."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "TRAIN",
+     "severity": "medium",
+     "detail": "Mandatory training and orientation: no rule captured at any level."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "SYSTEM",
+     "severity": "medium",
+     "detail": "Credentialling system of record: no rule captured at any level."
+    },
+    {
+     "code": "never_refreshed",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "Sources have not been re-read since the research date; run refresh_sources.py."
+    }
+   ]
+  },
+  {
+   "location_id": "QLD-TCHHS",
+   "location": "Torres and Cape Hospital and Health Service",
+   "level": "health_service",
+   "high": 0,
+   "medium": 5,
+   "low": 2,
+   "gaps": [
+    {
+     "code": "no_local_policy_read",
+     "requirement_id": null,
+     "severity": "medium",
+     "detail": "No Torres and Cape Hospital and Health Service document was read; every rule here is inherited from QLD or national guidance."
+    },
+    {
+     "code": "location_unverified",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "This health service was listed from general knowledge, not from an official list."
+    },
+    {
+     "code": "weak_evidence",
+     "requirement_id": "REF",
+     "severity": "medium",
+     "detail": "Referee reports (new applications): secondary evidence, source dated Jun 2014 (R055)."
+    },
+    {
+     "code": "weak_evidence",
+     "requirement_id": "CV",
+     "severity": "medium",
+     "detail": "Curriculum vitae and gap explanation (all): secondary evidence, source dated Jun 2014 (R057)."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "TRAIN",
+     "severity": "medium",
+     "detail": "Mandatory training and orientation: no rule captured at any level."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "SYSTEM",
+     "severity": "medium",
+     "detail": "Credentialling system of record: no rule captured at any level."
+    },
+    {
+     "code": "never_refreshed",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "Sources have not been re-read since the research date; run refresh_sources.py."
+    }
+   ]
+  },
+  {
+   "location_id": "QLD-NWHHS",
+   "location": "North West Hospital and Health Service",
+   "level": "health_service",
+   "high": 0,
+   "medium": 5,
+   "low": 2,
+   "gaps": [
+    {
+     "code": "no_local_policy_read",
+     "requirement_id": null,
+     "severity": "medium",
+     "detail": "No North West Hospital and Health Service document was read; every rule here is inherited from QLD or national guidance."
+    },
+    {
+     "code": "location_unverified",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "This health service was listed from general knowledge, not from an official list."
+    },
+    {
+     "code": "weak_evidence",
+     "requirement_id": "REF",
+     "severity": "medium",
+     "detail": "Referee reports (new applications): secondary evidence, source dated Jun 2014 (R055)."
+    },
+    {
+     "code": "weak_evidence",
+     "requirement_id": "CV",
+     "severity": "medium",
+     "detail": "Curriculum vitae and gap explanation (all): secondary evidence, source dated Jun 2014 (R057)."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "TRAIN",
+     "severity": "medium",
+     "detail": "Mandatory training and orientation: no rule captured at any level."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "SYSTEM",
+     "severity": "medium",
+     "detail": "Credentialling system of record: no rule captured at any level."
+    },
+    {
+     "code": "never_refreshed",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "Sources have not been re-read since the research date; run refresh_sources.py."
+    }
+   ]
+  },
+  {
+   "location_id": "QLD-CWHHS",
+   "location": "Central West Hospital and Health Service",
+   "level": "health_service",
+   "high": 0,
+   "medium": 5,
+   "low": 2,
+   "gaps": [
+    {
+     "code": "no_local_policy_read",
+     "requirement_id": null,
+     "severity": "medium",
+     "detail": "No Central West Hospital and Health Service document was read; every rule here is inherited from QLD or national guidance."
+    },
+    {
+     "code": "location_unverified",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "This health service was listed from general knowledge, not from an official list."
+    },
+    {
+     "code": "weak_evidence",
+     "requirement_id": "REF",
+     "severity": "medium",
+     "detail": "Referee reports (new applications): secondary evidence, source dated Jun 2014 (R055)."
+    },
+    {
+     "code": "weak_evidence",
+     "requirement_id": "CV",
+     "severity": "medium",
+     "detail": "Curriculum vitae and gap explanation (all): secondary evidence, source dated Jun 2014 (R057)."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "TRAIN",
+     "severity": "medium",
+     "detail": "Mandatory training and orientation: no rule captured at any level."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "SYSTEM",
+     "severity": "medium",
+     "detail": "Credentialling system of record: no rule captured at any level."
+    },
+    {
+     "code": "never_refreshed",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "Sources have not been re-read since the research date; run refresh_sources.py."
+    }
+   ]
+  },
+  {
+   "location_id": "QLD-SWHHS",
+   "location": "South West Hospital and Health Service",
+   "level": "health_service",
+   "high": 0,
+   "medium": 5,
+   "low": 2,
+   "gaps": [
+    {
+     "code": "no_local_policy_read",
+     "requirement_id": null,
+     "severity": "medium",
+     "detail": "No South West Hospital and Health Service document was read; every rule here is inherited from QLD or national guidance."
+    },
+    {
+     "code": "location_unverified",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "This health service was listed from general knowledge, not from an official list."
+    },
+    {
+     "code": "weak_evidence",
+     "requirement_id": "REF",
+     "severity": "medium",
+     "detail": "Referee reports (new applications): secondary evidence, source dated Jun 2014 (R055)."
+    },
+    {
+     "code": "weak_evidence",
+     "requirement_id": "CV",
+     "severity": "medium",
+     "detail": "Curriculum vitae and gap explanation (all): secondary evidence, source dated Jun 2014 (R057)."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "TRAIN",
+     "severity": "medium",
+     "detail": "Mandatory training and orientation: no rule captured at any level."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "SYSTEM",
+     "severity": "medium",
+     "detail": "Credentialling system of record: no rule captured at any level."
+    },
+    {
+     "code": "never_refreshed",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "Sources have not been re-read since the research date; run refresh_sources.py."
+    }
+   ]
+  },
+  {
+   "location_id": "QLD-DDH",
+   "location": "Darling Downs Health",
+   "level": "health_service",
+   "high": 0,
+   "medium": 5,
+   "low": 2,
+   "gaps": [
+    {
+     "code": "no_local_policy_read",
+     "requirement_id": null,
+     "severity": "medium",
+     "detail": "No Darling Downs Health document was read; every rule here is inherited from QLD or national guidance."
+    },
+    {
+     "code": "location_unverified",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "This health service was listed from general knowledge, not from an official list."
+    },
+    {
+     "code": "weak_evidence",
+     "requirement_id": "REF",
+     "severity": "medium",
+     "detail": "Referee reports (new applications): secondary evidence, source dated Jun 2014 (R055)."
+    },
+    {
+     "code": "weak_evidence",
+     "requirement_id": "CV",
+     "severity": "medium",
+     "detail": "Curriculum vitae and gap explanation (all): secondary evidence, source dated Jun 2014 (R057)."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "TRAIN",
+     "severity": "medium",
+     "detail": "Mandatory training and orientation: no rule captured at any level."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "SYSTEM",
+     "severity": "medium",
+     "detail": "Credentialling system of record: no rule captured at any level."
+    },
+    {
+     "code": "never_refreshed",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "Sources have not been re-read since the research date; run refresh_sources.py."
+    }
+   ]
+  },
+  {
+   "location_id": "QLD-CQHHS",
+   "location": "Central Queensland Hospital and Health Service",
+   "level": "health_service",
+   "high": 0,
+   "medium": 4,
+   "low": 1,
+   "gaps": [
+    {
+     "code": "weak_evidence",
+     "requirement_id": "REF",
+     "severity": "medium",
+     "detail": "Referee reports (new applications): secondary evidence, source dated Jun 2014 (R055)."
+    },
+    {
+     "code": "weak_evidence",
+     "requirement_id": "CV",
+     "severity": "medium",
+     "detail": "Curriculum vitae and gap explanation (all): secondary evidence, source dated Jun 2014 (R057)."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "TRAIN",
+     "severity": "medium",
+     "detail": "Mandatory training and orientation: no rule captured at any level."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "SYSTEM",
+     "severity": "medium",
+     "detail": "Credentialling system of record: no rule captured at any level."
+    },
+    {
+     "code": "never_refreshed",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "Sources have not been re-read since the research date; run refresh_sources.py."
+    }
+   ]
+  },
+  {
+   "location_id": "VIC",
+   "location": "Victoria (Department of Health / Safer Care Victoria)",
+   "level": "jurisdiction",
+   "high": 1,
+   "medium": 2,
+   "low": 1,
+   "gaps": [
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "TEMP",
+     "severity": "high",
+     "detail": "Temporary / interim credentialling: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "TRAIN",
+     "severity": "medium",
+     "detail": "Mandatory training and orientation: no rule captured at any level."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "SYSTEM",
+     "severity": "medium",
+     "detail": "Credentialling system of record: no rule captured at any level."
+    },
+    {
+     "code": "never_refreshed",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "Sources have not been re-read since the research date; run refresh_sources.py."
+    }
+   ]
+  },
+  {
+   "location_id": "VIC-GH",
+   "location": "Grampians Health",
+   "level": "health_service",
+   "high": 1,
+   "medium": 3,
+   "low": 1,
+   "gaps": [
+    {
+     "code": "no_local_policy_read",
+     "requirement_id": null,
+     "severity": "medium",
+     "detail": "No Grampians Health document was read; every rule here is inherited from VIC or national guidance."
+    },
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "TEMP",
+     "severity": "high",
+     "detail": "Temporary / interim credentialling: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "TRAIN",
+     "severity": "medium",
+     "detail": "Mandatory training and orientation: no rule captured at any level."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "SYSTEM",
+     "severity": "medium",
+     "detail": "Credentialling system of record: no rule captured at any level."
+    },
+    {
+     "code": "never_refreshed",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "Sources have not been re-read since the research date; run refresh_sources.py."
+    }
+   ]
+  },
+  {
+   "location_id": "WA",
+   "location": "WA Health",
+   "level": "jurisdiction",
+   "high": 0,
+   "medium": 6,
+   "low": 1,
+   "gaps": [
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "REF",
+     "severity": "medium",
+     "detail": "Referee reports: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "NPC",
+     "severity": "medium",
+     "detail": "National police check / criminal history: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "IMM",
+     "severity": "medium",
+     "detail": "Immunisation / vaccine-preventable disease evidence: no rule captured at any level."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "CV",
+     "severity": "medium",
+     "detail": "Curriculum vitae and gap explanation: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "TRAIN",
+     "severity": "medium",
+     "detail": "Mandatory training and orientation: no rule captured at any level."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "MUTUAL",
+     "severity": "medium",
+     "detail": "Mutual recognition between services: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "never_refreshed",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "Sources have not been re-read since the research date; run refresh_sources.py."
+    }
+   ]
+  },
+  {
+   "location_id": "WA-WACHS",
+   "location": "WA Country Health Service",
+   "level": "health_service",
+   "high": 0,
+   "medium": 8,
+   "low": 1,
+   "gaps": [
+    {
+     "code": "weak_evidence",
+     "requirement_id": "REF",
+     "severity": "medium",
+     "detail": "Referee reports (all): secondary evidence, source dated 29 Jan 2019 (R094)."
+    },
+    {
+     "code": "weak_evidence",
+     "requirement_id": "TERM",
+     "severity": "medium",
+     "detail": "Credentialling period (all): secondary evidence, source dated 29 Jan 2019 (R091)."
+    },
+    {
+     "code": "weak_evidence",
+     "requirement_id": "TEMP",
+     "severity": "medium",
+     "detail": "Temporary / interim credentialling (short notice): secondary evidence, source dated 29 Jan 2019 (R093)."
+    },
+    {
+     "code": "weak_evidence",
+     "requirement_id": "NPC",
+     "severity": "medium",
+     "detail": "National police check / criminal history (all): secondary evidence, source dated 29 Jan 2019 (R099)."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "IMM",
+     "severity": "medium",
+     "detail": "Immunisation / vaccine-preventable disease evidence: no rule captured at any level."
+    },
+    {
+     "code": "weak_evidence",
+     "requirement_id": "CV",
+     "severity": "medium",
+     "detail": "Curriculum vitae and gap explanation (all): secondary evidence, source dated 29 Jan 2019 (R097)."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "TRAIN",
+     "severity": "medium",
+     "detail": "Mandatory training and orientation: no rule captured at any level."
+    },
+    {
+     "code": "weak_evidence",
+     "requirement_id": "MUTUAL",
+     "severity": "medium",
+     "detail": "Mutual recognition between services (all): secondary evidence, source dated 29 Jan 2019 (R101)."
+    },
+    {
+     "code": "never_refreshed",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "Sources have not been re-read since the research date; run refresh_sources.py."
+    }
+   ]
+  },
+  {
+   "location_id": "SA",
+   "location": "SA Health",
+   "level": "jurisdiction",
+   "high": 3,
+   "medium": 4,
+   "low": 1,
+   "gaps": [
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "REF",
+     "severity": "high",
+     "detail": "Referee reports: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "TERM",
+     "severity": "high",
+     "detail": "Credentialling period: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "TEMP",
+     "severity": "high",
+     "detail": "Temporary / interim credentialling: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "NPC",
+     "severity": "medium",
+     "detail": "National police check / criminal history: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "IMM",
+     "severity": "medium",
+     "detail": "Immunisation / vaccine-preventable disease evidence: no rule captured at any level."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "CV",
+     "severity": "medium",
+     "detail": "Curriculum vitae and gap explanation: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "MUTUAL",
+     "severity": "medium",
+     "detail": "Mutual recognition between services: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "never_refreshed",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "Sources have not been re-read since the research date; run refresh_sources.py."
+    }
+   ]
+  },
+  {
+   "location_id": "SA-BHFLHN",
+   "location": "Barossa Hills Fleurieu Local Health Network",
+   "level": "health_service",
+   "high": 3,
+   "medium": 5,
+   "low": 2,
+   "gaps": [
+    {
+     "code": "no_local_policy_read",
+     "requirement_id": null,
+     "severity": "medium",
+     "detail": "No Barossa Hills Fleurieu Local Health Network document was read; every rule here is inherited from SA or national guidance."
+    },
+    {
+     "code": "location_unverified",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "This health service was listed from general knowledge, not from an official list."
+    },
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "REF",
+     "severity": "high",
+     "detail": "Referee reports: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "TERM",
+     "severity": "high",
+     "detail": "Credentialling period: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "TEMP",
+     "severity": "high",
+     "detail": "Temporary / interim credentialling: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "NPC",
+     "severity": "medium",
+     "detail": "National police check / criminal history: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "IMM",
+     "severity": "medium",
+     "detail": "Immunisation / vaccine-preventable disease evidence: no rule captured at any level."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "CV",
+     "severity": "medium",
+     "detail": "Curriculum vitae and gap explanation: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "MUTUAL",
+     "severity": "medium",
+     "detail": "Mutual recognition between services: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "never_refreshed",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "Sources have not been re-read since the research date; run refresh_sources.py."
+    }
+   ]
+  },
+  {
+   "location_id": "SA-EFNLHN",
+   "location": "Eyre and Far North Local Health Network",
+   "level": "health_service",
+   "high": 3,
+   "medium": 5,
+   "low": 2,
+   "gaps": [
+    {
+     "code": "no_local_policy_read",
+     "requirement_id": null,
+     "severity": "medium",
+     "detail": "No Eyre and Far North Local Health Network document was read; every rule here is inherited from SA or national guidance."
+    },
+    {
+     "code": "location_unverified",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "This health service was listed from general knowledge, not from an official list."
+    },
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "REF",
+     "severity": "high",
+     "detail": "Referee reports: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "TERM",
+     "severity": "high",
+     "detail": "Credentialling period: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "TEMP",
+     "severity": "high",
+     "detail": "Temporary / interim credentialling: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "NPC",
+     "severity": "medium",
+     "detail": "National police check / criminal history: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "IMM",
+     "severity": "medium",
+     "detail": "Immunisation / vaccine-preventable disease evidence: no rule captured at any level."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "CV",
+     "severity": "medium",
+     "detail": "Curriculum vitae and gap explanation: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "MUTUAL",
+     "severity": "medium",
+     "detail": "Mutual recognition between services: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "never_refreshed",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "Sources have not been re-read since the research date; run refresh_sources.py."
+    }
+   ]
+  },
+  {
+   "location_id": "SA-FUNLHN",
+   "location": "Flinders and Upper North Local Health Network",
+   "level": "health_service",
+   "high": 3,
+   "medium": 5,
+   "low": 2,
+   "gaps": [
+    {
+     "code": "no_local_policy_read",
+     "requirement_id": null,
+     "severity": "medium",
+     "detail": "No Flinders and Upper North Local Health Network document was read; every rule here is inherited from SA or national guidance."
+    },
+    {
+     "code": "location_unverified",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "This health service was listed from general knowledge, not from an official list."
+    },
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "REF",
+     "severity": "high",
+     "detail": "Referee reports: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "TERM",
+     "severity": "high",
+     "detail": "Credentialling period: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "TEMP",
+     "severity": "high",
+     "detail": "Temporary / interim credentialling: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "NPC",
+     "severity": "medium",
+     "detail": "National police check / criminal history: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "IMM",
+     "severity": "medium",
+     "detail": "Immunisation / vaccine-preventable disease evidence: no rule captured at any level."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "CV",
+     "severity": "medium",
+     "detail": "Curriculum vitae and gap explanation: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "MUTUAL",
+     "severity": "medium",
+     "detail": "Mutual recognition between services: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "never_refreshed",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "Sources have not been re-read since the research date; run refresh_sources.py."
+    }
+   ]
+  },
+  {
+   "location_id": "SA-LCLHN",
+   "location": "Limestone Coast Local Health Network",
+   "level": "health_service",
+   "high": 3,
+   "medium": 5,
+   "low": 2,
+   "gaps": [
+    {
+     "code": "no_local_policy_read",
+     "requirement_id": null,
+     "severity": "medium",
+     "detail": "No Limestone Coast Local Health Network document was read; every rule here is inherited from SA or national guidance."
+    },
+    {
+     "code": "location_unverified",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "This health service was listed from general knowledge, not from an official list."
+    },
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "REF",
+     "severity": "high",
+     "detail": "Referee reports: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "TERM",
+     "severity": "high",
+     "detail": "Credentialling period: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "TEMP",
+     "severity": "high",
+     "detail": "Temporary / interim credentialling: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "NPC",
+     "severity": "medium",
+     "detail": "National police check / criminal history: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "IMM",
+     "severity": "medium",
+     "detail": "Immunisation / vaccine-preventable disease evidence: no rule captured at any level."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "CV",
+     "severity": "medium",
+     "detail": "Curriculum vitae and gap explanation: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "MUTUAL",
+     "severity": "medium",
+     "detail": "Mutual recognition between services: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "never_refreshed",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "Sources have not been re-read since the research date; run refresh_sources.py."
+    }
+   ]
+  },
+  {
+   "location_id": "SA-RMCLHN",
+   "location": "Riverland Mallee Coorong Local Health Network",
+   "level": "health_service",
+   "high": 3,
+   "medium": 5,
+   "low": 2,
+   "gaps": [
+    {
+     "code": "no_local_policy_read",
+     "requirement_id": null,
+     "severity": "medium",
+     "detail": "No Riverland Mallee Coorong Local Health Network document was read; every rule here is inherited from SA or national guidance."
+    },
+    {
+     "code": "location_unverified",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "This health service was listed from general knowledge, not from an official list."
+    },
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "REF",
+     "severity": "high",
+     "detail": "Referee reports: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "TERM",
+     "severity": "high",
+     "detail": "Credentialling period: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "TEMP",
+     "severity": "high",
+     "detail": "Temporary / interim credentialling: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "NPC",
+     "severity": "medium",
+     "detail": "National police check / criminal history: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "IMM",
+     "severity": "medium",
+     "detail": "Immunisation / vaccine-preventable disease evidence: no rule captured at any level."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "CV",
+     "severity": "medium",
+     "detail": "Curriculum vitae and gap explanation: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "MUTUAL",
+     "severity": "medium",
+     "detail": "Mutual recognition between services: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "never_refreshed",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "Sources have not been re-read since the research date; run refresh_sources.py."
+    }
+   ]
+  },
+  {
+   "location_id": "SA-YNLHN",
+   "location": "Yorke and Northern Local Health Network",
+   "level": "health_service",
+   "high": 3,
+   "medium": 5,
+   "low": 2,
+   "gaps": [
+    {
+     "code": "no_local_policy_read",
+     "requirement_id": null,
+     "severity": "medium",
+     "detail": "No Yorke and Northern Local Health Network document was read; every rule here is inherited from SA or national guidance."
+    },
+    {
+     "code": "location_unverified",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "This health service was listed from general knowledge, not from an official list."
+    },
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "REF",
+     "severity": "high",
+     "detail": "Referee reports: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "TERM",
+     "severity": "high",
+     "detail": "Credentialling period: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "TEMP",
+     "severity": "high",
+     "detail": "Temporary / interim credentialling: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "NPC",
+     "severity": "medium",
+     "detail": "National police check / criminal history: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "IMM",
+     "severity": "medium",
+     "detail": "Immunisation / vaccine-preventable disease evidence: no rule captured at any level."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "CV",
+     "severity": "medium",
+     "detail": "Curriculum vitae and gap explanation: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "MUTUAL",
+     "severity": "medium",
+     "detail": "Mutual recognition between services: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "never_refreshed",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "Sources have not been re-read since the research date; run refresh_sources.py."
+    }
+   ]
+  },
+  {
+   "location_id": "TAS",
+   "location": "Tasmania (Department of Health)",
+   "level": "jurisdiction",
+   "high": 3,
+   "medium": 5,
+   "low": 1,
+   "gaps": [
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "REF",
+     "severity": "high",
+     "detail": "Referee reports: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "TEMP",
+     "severity": "high",
+     "detail": "Temporary / interim credentialling: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "NPC",
+     "severity": "medium",
+     "detail": "National police check / criminal history: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "IMM",
+     "severity": "medium",
+     "detail": "Immunisation / vaccine-preventable disease evidence: no rule captured at any level."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "CV",
+     "severity": "medium",
+     "detail": "Curriculum vitae and gap explanation: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "TRAIN",
+     "severity": "medium",
+     "detail": "Mandatory training and orientation: no rule captured at any level."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "MUTUAL",
+     "severity": "medium",
+     "detail": "Mutual recognition between services: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "SYSTEM",
+     "severity": "high",
+     "detail": "Credentialling system of record: looked for and not found in public documents."
+    },
+    {
+     "code": "never_refreshed",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "Sources have not been re-read since the research date; run refresh_sources.py."
+    }
+   ]
+  },
+  {
+   "location_id": "TAS-THS",
+   "location": "Tasmanian Health Service",
+   "level": "health_service",
+   "high": 3,
+   "medium": 6,
+   "low": 2,
+   "gaps": [
+    {
+     "code": "no_local_policy_read",
+     "requirement_id": null,
+     "severity": "medium",
+     "detail": "No Tasmanian Health Service document was read; every rule here is inherited from TAS or national guidance."
+    },
+    {
+     "code": "location_unverified",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "This health service was listed from general knowledge, not from an official list."
+    },
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "REF",
+     "severity": "high",
+     "detail": "Referee reports: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "TEMP",
+     "severity": "high",
+     "detail": "Temporary / interim credentialling: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "NPC",
+     "severity": "medium",
+     "detail": "National police check / criminal history: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "IMM",
+     "severity": "medium",
+     "detail": "Immunisation / vaccine-preventable disease evidence: no rule captured at any level."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "CV",
+     "severity": "medium",
+     "detail": "Curriculum vitae and gap explanation: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "TRAIN",
+     "severity": "medium",
+     "detail": "Mandatory training and orientation: no rule captured at any level."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "MUTUAL",
+     "severity": "medium",
+     "detail": "Mutual recognition between services: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "SYSTEM",
+     "severity": "high",
+     "detail": "Credentialling system of record: looked for and not found in public documents."
+    },
+    {
+     "code": "never_refreshed",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "Sources have not been re-read since the research date; run refresh_sources.py."
+    }
+   ]
+  },
+  {
+   "location_id": "NT",
+   "location": "NT Health",
+   "level": "jurisdiction",
+   "high": 2,
+   "medium": 8,
+   "low": 1,
+   "gaps": [
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "REF",
+     "severity": "high",
+     "detail": "Referee reports: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "TERM",
+     "severity": "high",
+     "detail": "Credentialling period: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "TEMP",
+     "severity": "medium",
+     "detail": "Temporary / interim credentialling: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "weak_evidence",
+     "requirement_id": "NPC",
+     "severity": "medium",
+     "detail": "National police check / criminal history (all NT Health clinical staff): secondary evidence, source dated current (R115)."
+    },
+    {
+     "code": "weak_evidence",
+     "requirement_id": "WWC",
+     "severity": "medium",
+     "detail": "Working with children / vulnerable people check (all NT Health clinical staff): secondary evidence, source dated current (R028)."
+    },
+    {
+     "code": "weak_evidence",
+     "requirement_id": "IMM",
+     "severity": "medium",
+     "detail": "Immunisation / vaccine-preventable disease evidence (all NT Health clinical staff): secondary evidence, source dated current (R116)."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "CV",
+     "severity": "medium",
+     "detail": "Curriculum vitae and gap explanation: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "TRAIN",
+     "severity": "medium",
+     "detail": "Mandatory training and orientation: no rule captured at any level."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "MUTUAL",
+     "severity": "medium",
+     "detail": "Mutual recognition between services: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "SYSTEM",
+     "severity": "medium",
+     "detail": "Credentialling system of record: no rule captured at any level."
+    },
+    {
+     "code": "never_refreshed",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "Sources have not been re-read since the research date; run refresh_sources.py."
+    }
+   ]
+  },
+  {
+   "location_id": "NT-HEALTH",
+   "location": "NT Health regional services (Top End, Central Australia)",
+   "level": "health_service",
+   "high": 2,
+   "medium": 9,
+   "low": 1,
+   "gaps": [
+    {
+     "code": "no_local_policy_read",
+     "requirement_id": null,
+     "severity": "medium",
+     "detail": "No NT Health regional services (Top End, Central Australia) document was read; every rule here is inherited from NT or national guidance."
+    },
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "REF",
+     "severity": "high",
+     "detail": "Referee reports: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "TERM",
+     "severity": "high",
+     "detail": "Credentialling period: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "TEMP",
+     "severity": "medium",
+     "detail": "Temporary / interim credentialling: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "weak_evidence",
+     "requirement_id": "NPC",
+     "severity": "medium",
+     "detail": "National police check / criminal history (all NT Health clinical staff): secondary evidence, source dated current (R115)."
+    },
+    {
+     "code": "weak_evidence",
+     "requirement_id": "WWC",
+     "severity": "medium",
+     "detail": "Working with children / vulnerable people check (all NT Health clinical staff): secondary evidence, source dated current (R028)."
+    },
+    {
+     "code": "weak_evidence",
+     "requirement_id": "IMM",
+     "severity": "medium",
+     "detail": "Immunisation / vaccine-preventable disease evidence (all NT Health clinical staff): secondary evidence, source dated current (R116)."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "CV",
+     "severity": "medium",
+     "detail": "Curriculum vitae and gap explanation: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "TRAIN",
+     "severity": "medium",
+     "detail": "Mandatory training and orientation: no rule captured at any level."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "MUTUAL",
+     "severity": "medium",
+     "detail": "Mutual recognition between services: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "SYSTEM",
+     "severity": "medium",
+     "detail": "Credentialling system of record: no rule captured at any level."
+    },
+    {
+     "code": "never_refreshed",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "Sources have not been re-read since the research date; run refresh_sources.py."
+    }
+   ]
+  },
+  {
+   "location_id": "NT-RLP",
+   "location": "NT Remote Locum Program",
+   "level": "program",
+   "high": 1,
+   "medium": 7,
+   "low": 1,
+   "gaps": [
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "TERM",
+     "severity": "high",
+     "detail": "Credentialling period: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "TEMP",
+     "severity": "medium",
+     "detail": "Temporary / interim credentialling: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "weak_evidence",
+     "requirement_id": "NPC",
+     "severity": "medium",
+     "detail": "National police check / criminal history (all NT Health clinical staff): secondary evidence, source dated current (R115)."
+    },
+    {
+     "code": "weak_evidence",
+     "requirement_id": "WWC",
+     "severity": "medium",
+     "detail": "Working with children / vulnerable people check (all NT Health clinical staff): secondary evidence, source dated current (R028)."
+    },
+    {
+     "code": "weak_evidence",
+     "requirement_id": "IMM",
+     "severity": "medium",
+     "detail": "Immunisation / vaccine-preventable disease evidence (all NT Health clinical staff): secondary evidence, source dated current (R116)."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "TRAIN",
+     "severity": "medium",
+     "detail": "Mandatory training and orientation: no rule captured at any level."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "MUTUAL",
+     "severity": "medium",
+     "detail": "Mutual recognition between services: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "SYSTEM",
+     "severity": "medium",
+     "detail": "Credentialling system of record: no rule captured at any level."
+    },
+    {
+     "code": "never_refreshed",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "Sources have not been re-read since the research date; run refresh_sources.py."
+    }
+   ]
+  },
+  {
+   "location_id": "NT-PHN-LOCUM",
+   "location": "Northern Territory PHN GP locum service",
+   "level": "program",
+   "high": 1,
+   "medium": 8,
+   "low": 1,
+   "gaps": [
+    {
+     "code": "no_public_rule_found",
+     "requirement_id": "TERM",
+     "severity": "high",
+     "detail": "Credentialling period: looked for and not found in public documents. Falls back to national guidance."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "TEMP",
+     "severity": "medium",
+     "detail": "Temporary / interim credentialling: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "weak_evidence",
+     "requirement_id": "NPC",
+     "severity": "medium",
+     "detail": "National police check / criminal history (all NT Health clinical staff): secondary evidence, source dated current (R115)."
+    },
+    {
+     "code": "weak_evidence",
+     "requirement_id": "WWC",
+     "severity": "medium",
+     "detail": "Working with children / vulnerable people check (all NT Health clinical staff): secondary evidence, source dated current (R028)."
+    },
+    {
+     "code": "weak_evidence",
+     "requirement_id": "IMM",
+     "severity": "medium",
+     "detail": "Immunisation / vaccine-preventable disease evidence (all NT Health clinical staff): secondary evidence, source dated current (R116)."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "CV",
+     "severity": "medium",
+     "detail": "Curriculum vitae and gap explanation: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "TRAIN",
+     "severity": "medium",
+     "detail": "Mandatory training and orientation: no rule captured at any level."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "MUTUAL",
+     "severity": "medium",
+     "detail": "Mutual recognition between services: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "SYSTEM",
+     "severity": "medium",
+     "detail": "Credentialling system of record: no rule captured at any level."
+    },
+    {
+     "code": "never_refreshed",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "Sources have not been re-read since the research date; run refresh_sources.py."
+    }
+   ]
+  },
+  {
+   "location_id": "ACT",
+   "location": "ACT (Canberra Health Services)",
+   "level": "jurisdiction",
+   "high": 0,
+   "medium": 9,
+   "low": 1,
+   "gaps": [
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "REF",
+     "severity": "medium",
+     "detail": "Referee reports: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "TERM",
+     "severity": "medium",
+     "detail": "Credentialling period: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "TEMP",
+     "severity": "medium",
+     "detail": "Temporary / interim credentialling: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "NPC",
+     "severity": "medium",
+     "detail": "National police check / criminal history: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "IMM",
+     "severity": "medium",
+     "detail": "Immunisation / vaccine-preventable disease evidence: no rule captured at any level."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "CV",
+     "severity": "medium",
+     "detail": "Curriculum vitae and gap explanation: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "TRAIN",
+     "severity": "medium",
+     "detail": "Mandatory training and orientation: no rule captured at any level."
+    },
+    {
+     "code": "national_guidance_only",
+     "requirement_id": "MUTUAL",
+     "severity": "medium",
+     "detail": "Mutual recognition between services: only national guidance; no state or local rule captured."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "SYSTEM",
+     "severity": "medium",
+     "detail": "Credentialling system of record: no rule captured at any level."
+    },
+    {
+     "code": "never_refreshed",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "Sources have not been re-read since the research date; run refresh_sources.py."
+    }
+   ]
+  },
+  {
+   "location_id": "ACT-CHS",
+   "location": "Canberra Health Services",
+   "level": "health_service",
+   "high": 0,
+   "medium": 2,
+   "low": 1,
+   "gaps": [
+    {
+     "code": "no_rule",
+     "requirement_id": "TRAIN",
+     "severity": "medium",
+     "detail": "Mandatory training and orientation: no rule captured at any level."
+    },
+    {
+     "code": "no_rule",
+     "requirement_id": "SYSTEM",
+     "severity": "medium",
+     "detail": "Credentialling system of record: no rule captured at any level."
+    },
+    {
+     "code": "never_refreshed",
+     "requirement_id": null,
+     "severity": "low",
+     "detail": "Sources have not been re-read since the research date; run refresh_sources.py."
+    }
+   ]
+  }
+ ]
+}

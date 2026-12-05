@@ -1,0 +1,86 @@
+{
+  "generated": "2026-12-05",
+  "source": "MOCK DATA — all applications are synthetic",
+  "applications": [
+    {
+      "application_id": "APP-001",
+      "doctor_id": "DOC-001",
+      "hospital_id": "NT-ASH",
+      "applied_date": "2026-12-01",
+      "status": "ready_for_review",
+      "credential_match": "all_verified",
+      "scope_requested": "Rural generalist — ED, obstetrics, anaesthetics, general medicine",
+      "notes": "All credentials current and verified. Ready for scope decision."
+    },
+    {
+      "application_id": "APP-002",
+      "doctor_id": "DOC-002",
+      "hospital_id": "NSW-BHH",
+      "applied_date": "2026-12-02",
+      "status": "action_required",
+      "credential_match": "partial",
+      "scope_requested": "General practice",
+      "notes": "Registration has prescribing condition. Police check expires 2026-12-20. CPD statement not submitted."
+    },
+    {
+      "application_id": "APP-003",
+      "doctor_id": "DOC-003",
+      "hospital_id": "QLD-LRH",
+      "applied_date": "2026-11-28",
+      "status": "ready_for_review",
+      "credential_match": "all_verified",
+      "scope_requested": "Emergency medicine — ED coverage, trauma, resuscitation",
+      "notes": "Locum application. All credentials current. FACEM."
+    },
+    {
+      "application_id": "APP-004",
+      "doctor_id": "DOC-003",
+      "hospital_id": "WA-BHC",
+      "applied_date": "2026-11-29",
+      "status": "ready_for_review",
+      "credential_match": "all_verified",
+      "scope_requested": "Emergency medicine — ED coverage",
+      "notes": "Second simultaneous locum application. Same credentials, different site scope."
+    },
+    {
+      "application_id": "APP-005",
+      "doctor_id": "DOC-004",
+      "hospital_id": "SA-PIH",
+      "applied_date": "2026-12-03",
+      "status": "blocked",
+      "credential_match": "expired_items",
+      "scope_requested": "Anaesthetics — theatre lists, sedation, pain management",
+      "notes": "Police check expired 2026-06-15. Cannot proceed until renewed."
+    },
+    {
+      "application_id": "APP-006",
+      "doctor_id": "DOC-005",
+      "hospital_id": "WA-KHC",
+      "applied_date": "2026-12-04",
+      "status": "action_required",
+      "credential_match": "incomplete",
+      "scope_requested": "General practice — supervised",
+      "notes": "Provisional registration. Missing WWCC and immunisation record. Needs supervisor arrangement."
+    },
+    {
+      "application_id": "APP-007",
+      "doctor_id": "DOC-006",
+      "hospital_id": "QLD-MTI",
+      "applied_date": "2026-12-01",
+      "status": "rejected",
+      "credential_match": "registration_suspended",
+      "scope_requested": "Obstetrics and gynaecology",
+      "notes": "Ahpra registration suspended. Application automatically blocked."
+    },
+    {
+      "application_id": "APP-008",
+      "doctor_id": "DOC-001",
+      "hospital_id": "WA-BHC",
+      "applied_date": "2026-12-04",
+      "status": "ready_for_review",
+      "credential_match": "all_verified",
+      "scope_requested": "Rural generalist — ED, obstetrics, general medicine",
+      "notes": "Second application from same doctor to different site. Credentials reused, no re-upload needed."
+    }
+  ]
+}
