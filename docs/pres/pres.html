@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credos: Verify once, decide locally</title>
+<style>
+  :root{
+    --ink:#0F2A43;
+    --ink-soft:#3d4f63;
+    --paper:#FAFAFA;
+    --accent:#1A63C4;
+    --accent-hover:#124A96;
+    --accent-soft:#E8F0FB;
+    --warn:#b45309;
+    --warn-soft:#fdf0dc;
+    --line:#DCE7F2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;
+    background:#1a1a1a;
+    color:var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+  }
+  .deck{position:relative;width:100%;height:100%;max-width:1280px;max-height:720px;aspect-ratio:16/9}
+  .slide{
+    position:absolute;inset:0;
+    background:var(--paper);
+    padding:clamp(24px,4.2vw,64px) clamp(28px,5vw,80px);
+    display:none;
+    flex-direction:column;
+    justify-content:center;
+    overflow:hidden;
+  }
+  .slide.active{display:flex}
+  .slide::after{
+    content:attr(data-n);
+    position:absolute;right:clamp(20px,3vw,44px);bottom:clamp(14px,2vw,26px);
+    font-family:ui-monospace,"SF Mono",Menlo,monospace;
+    font-size:clamp(10px,1vw,13px);color:#9aa8b8;letter-spacing:.08em;
+  }
+  .kicker{
+    font-family:ui-monospace,"SF Mono",Menlo,monospace;
+    font-size:clamp(10px,1.05vw,14px);
+    letter-spacing:.18em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:clamp(10px,1.6vw,22px);
+  }
+  .kicker.warn{color:var(--warn)}
+  h1{
+    font-family:"Space Grotesk",Inter,sans-serif;
+    font-size:clamp(30px,5.4vw,74px);
+    line-height:1.02;letter-spacing:-.02em;font-weight:600;
+    max-width:20ch;
+  }
+  h2{
+    font-family:"Space Grotesk",Inter,sans-serif;
+    font-size:clamp(22px,3.4vw,46px);
+    line-height:1.08;letter-spacing:-.015em;font-weight:600;
+    max-width:26ch;margin-bottom:clamp(12px,2vw,28px);
+  }
+  p{font-size:clamp(13px,1.55vw,21px);line-height:1.5;color:var(--ink-soft);max-width:62ch}
+  p + p{margin-top:.7em}
+  strong{color:var(--ink);font-weight:600}
+  .rule{width:clamp(48px,6vw,88px);height:3px;background:var(--accent);margin:clamp(14px,2.2vw,30px) 0}
+  .rule.warn{background:var(--warn)}
+
+  .title-slide{background:var(--ink);color:var(--paper)}
+  .title-slide h1{color:var(--paper);max-width:24ch}
+  .title-slide .kicker{color:#7FB3F5}
+  .title-slide p{color:#b9c4d0;margin-top:clamp(14px,2.4vw,32px)}
+  .title-slide .rule{background:#7FB3F5}
+  .title-slide::after{color:#5a6b7d}
+
+  /* brand wordmark, the largest element on the title slide */
+  .title-slide .wordmark{
+    font-family:"Space Grotesk",Inter,sans-serif;
+    font-size:clamp(58px,11.5vw,158px);
+    line-height:.9;
+    letter-spacing:-.045em;
+    font-weight:600;
+    color:var(--paper);
+  }
+  .title-slide h1.tagline{
+    font-size:clamp(19px,2.9vw,40px);
+    line-height:1.1;
+    letter-spacing:-.01em;
+    color:#7FB3F5;
+    max-width:30ch;
+    margin-top:clamp(10px,1.6vw,22px);
+  }
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,28px);margin-top:clamp(8px,1.4vw,18px)}
+  .stat{border-top:3px solid var(--warn);padding-top:clamp(8px,1.2vw,16px)}
+  .stat .num{
+    font-family:"Space Grotesk",Inter,sans-serif;
+    font-size:clamp(24px,3.6vw,50px);font-weight:600;line-height:1;
+    letter-spacing:-.02em;color:var(--warn);
+  }
+  .stat .lbl{
+    font-size:clamp(11px,1.15vw,16px);line-height:1.35;color:var(--ink-soft);
+    margin-top:clamp(6px,.9vw,12px);
+  }
+
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,48px);align-items:start}
+
+  .flow{display:flex;align-items:stretch;gap:clamp(6px,1vw,14px);margin-top:clamp(10px,1.6vw,22px)}
+  .flow .step{
+    flex:1;background:#fff;border:1px solid var(--line);
+    padding:clamp(8px,1.3vw,18px);
+    display:flex;flex-direction:column;gap:clamp(4px,.6vw,8px);
+  }
+  .flow .step .n{
+    font-family:ui-monospace,Menlo,monospace;font-size:clamp(9px,.95vw,12px);
+    color:var(--accent);letter-spacing:.1em;
+  }
+  .flow .step .t{font-size:clamp(11px,1.25vw,17px);font-weight:600;line-height:1.2}
+  .flow .step .d{font-size:clamp(10px,1.05vw,14px);line-height:1.35;color:var(--ink-soft)}
+  .flow .arrow{
+    align-self:center;color:var(--accent);font-size:clamp(12px,1.4vw,20px);
+    flex:0 0 auto;
+  }
+
+  ul.clean{list-style:none;display:flex;flex-direction:column;gap:clamp(8px,1.3vw,18px)}
+  ul.clean li{
+    font-size:clamp(12px,1.4vw,19px);line-height:1.4;color:var(--ink-soft);
+    padding-left:clamp(16px,2vw,26px);position:relative;
+  }
+  ul.clean li::before{
+    content:"";position:absolute;left:0;top:.55em;
+    width:clamp(6px,.7vw,9px);height:clamp(6px,.7vw,9px);
+    background:var(--accent);border-radius:50%;
+  }
+  ul.clean li strong{color:var(--ink)}
+
+  .callout{
+    background:var(--accent-soft);border-left:4px solid var(--accent);
+    padding:clamp(10px,1.6vw,22px) clamp(12px,2vw,28px);
+    margin-top:clamp(12px,2vw,26px);
+  }
+  .callout p{color:var(--ink);font-size:clamp(12px,1.45vw,20px);max-width:70ch}
+  .callout.warn{background:var(--warn-soft);border-left-color:var(--warn)}
+
+  .bound{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,28px);margin-top:clamp(8px,1.4vw,18px)}
+  .bound .panel{
+    background:#fff;border:1px solid var(--line);
+    padding:clamp(10px,1.6vw,24px);
+  }
+  .bound .panel.keep{border-top:3px solid var(--accent)}
+  .bound .panel.own{border-top:3px solid var(--warn)}
+  .bound .panel .h{
+    font-family:ui-monospace,Menlo,monospace;font-size:clamp(9px,1vw,13px);
+    letter-spacing:.12em;text-transform:uppercase;margin-bottom:clamp(6px,1vw,14px);
+  }
+  .bound .panel.keep .h{color:var(--accent)}
+  .bound .panel.own .h{color:var(--warn)}
+  .bound .panel ul{list-style:none;display:flex;flex-direction:column;gap:clamp(5px,.8vw,11px)}
+  .bound .panel li{
+    font-size:clamp(11px,1.2vw,16px);line-height:1.35;color:var(--ink-soft);
+    padding-left:clamp(12px,1.5vw,20px);position:relative;
+  }
+  .bound .panel li::before{
+    content:"·";position:absolute;left:0;color:#b8c4d2;
+  }
+
+  .tiers{
+    display:grid;grid-template-columns:1fr auto 1fr auto 1fr;
+    gap:clamp(6px,1vw,14px);align-items:stretch;
+    margin-top:clamp(10px,1.6vw,22px);
+  }
+  .tier{
+    background:#fff;border:1px solid var(--line);
+    padding:clamp(9px,1.4vw,20px);
+    display:flex;flex-direction:column;gap:clamp(4px,.7vw,9px);
+  }
+  .tier.locked{background:var(--ink);border-color:var(--ink)}
+  .tier .h{
+    font-family:ui-monospace,Menlo,monospace;font-size:clamp(9px,1vw,13px);
+    letter-spacing:.1em;text-transform:uppercase;color:var(--accent);
+  }
+  .tier.locked .h{color:#7FB3F5}
+  .tier .b{font-size:clamp(10px,1.1vw,15px);line-height:1.35;color:var(--ink-soft)}
+  .tier.locked .b{color:#b9c4d0}
+  .tier .tag{
+    font-family:ui-monospace,Menlo,monospace;font-size:clamp(8px,.9vw,12px);
+    letter-spacing:.06em;color:var(--accent);
+    margin-top:auto;padding-top:clamp(4px,.6vw,8px);
+  }
+  .tier.locked .tag{color:#7FB3F5}
+  .tier-arrow{
+    align-self:center;color:var(--accent);text-align:center;
+    font-size:clamp(11px,1.3vw,18px);flex:0 0 auto;
+  }
+  .tier-arrow small{
+    display:block;font-family:ui-monospace,Menlo,monospace;
+    font-size:clamp(7px,.75vw,10px);color:#9aa8b8;
+    letter-spacing:.06em;margin-top:2px;white-space:nowrap;
+  }
+
+  .checks{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    gap:clamp(8px,1.4vw,20px);margin-top:clamp(10px,1.6vw,22px);
+  }
+  .check{
+    background:#fff;border:1px solid var(--line);
+    border-top:3px solid var(--accent);
+    padding:clamp(9px,1.4vw,20px);
+    display:flex;flex-direction:column;gap:clamp(4px,.7vw,9px);
+  }
+  .check.renew{border-top-color:#9aa8b8}
+  .check.local{border-top-color:var(--warn)}
+  .check .h{
+    font-family:ui-monospace,Menlo,monospace;
+    font-size:clamp(9px,1vw,13px);letter-spacing:.1em;
+    text-transform:uppercase;color:var(--accent);
+  }
+  .check.renew .h{color:#6b7a8c}
+  .check.local .h{color:var(--warn)}
+  .check ul{list-style:none;display:flex;flex-direction:column;gap:clamp(4px,.6vw,8px)}
+  .check li{
+    font-size:clamp(10px,1.1vw,15px);line-height:1.35;color:var(--ink-soft);
+    padding-left:clamp(10px,1.3vw,16px);position:relative;
+  }
+  .check li::before{content:"·";position:absolute;left:0;color:#b8c4d2}
+  .check .tag{
+    font-family:ui-monospace,Menlo,monospace;
+    font-size:clamp(8px,.9vw,12px);letter-spacing:.06em;
+    color:var(--accent);margin-top:auto;padding-top:clamp(4px,.6vw,8px);
+  }
+  .check.renew .tag{color:#6b7a8c}
+  .check.local .tag{color:var(--warn)}
+
+  .tbl{
+    display:flex;flex-direction:column;
+    margin-top:clamp(8px,1.4vw,18px);
+    border:1px solid var(--line);background:#fff;
+  }
+  .tbl .row{
+    display:grid;grid-template-columns:1.7fr 1.2fr .9fr 1.2fr;
+    gap:clamp(6px,1vw,14px);
+    padding:clamp(6px,1vw,13px) clamp(8px,1.3vw,18px);
+    border-bottom:1px solid var(--line);align-items:center;
+  }
+  .tbl .row:last-child{border-bottom:none}
+  .tbl .row.head{
+    background:#F0F4F9;
+    font-family:ui-monospace,Menlo,monospace;
+    font-size:clamp(8px,.9vw,11px);letter-spacing:.1em;
+    text-transform:uppercase;color:#6b7a8c;
+  }
+  .tbl .c{font-size:clamp(10px,1.1vw,15px);line-height:1.3;color:var(--ink-soft)}
+  .tbl .c.strong{color:var(--ink);font-weight:600}
+  .tbl .c.mono{font-family:ui-monospace,Menlo,monospace;font-size:clamp(9px,1vw,13px)}
+  .meter{display:flex;align-items:center;gap:clamp(5px,.7vw,9px)}
+  .meter .bar{flex:1;height:clamp(5px,.6vw,8px);background:#E4EAF2;position:relative;overflow:hidden}
+  .meter .bar i{position:absolute;top:0;bottom:0;left:0;background:var(--accent);display:block}
+  .meter .bar i.low{background:var(--warn)}
+  .meter .pct{
+    font-family:ui-monospace,Menlo,monospace;
+    font-size:clamp(9px,1vw,13px);color:var(--ink);
+    min-width:3.4em;text-align:right;
+  }
+
+  .ask-slide{background:var(--ink);color:var(--paper)}
+  .ask-slide h2{color:var(--paper);max-width:24ch}
+  .ask-slide .kicker{color:#7FB3F5}
+  .ask-slide p{color:#b9c4d0}
+  .ask-slide .rule{background:#7FB3F5}
+  .ask-slide::after{color:#5a6b7d}
+  .ask-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,32px);margin-top:clamp(14px,2.4vw,34px)}
+  .ask-grid div{border-top:2px solid #2f4356;padding-top:clamp(8px,1.2vw,16px)}
+  .ask-grid .h{font-size:clamp(11px,1.2vw,16px);color:#7FB3F5;font-family:ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase}
+  .ask-grid .b{font-size:clamp(11px,1.25vw,17px);color:#dbe3ea;line-height:1.35;margin-top:clamp(5px,.8vw,10px)}
+
+  .controls{
+    position:fixed;bottom:14px;left:50%;transform:translateX(-50%);
+    display:flex;gap:8px;align-items:center;z-index:10;
+    font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#8a8a8a;
+  }
+  .controls button{
+    background:#2a2a2a;color:#ddd;border:1px solid #3d3d3d;
+    padding:6px 12px;border-radius:4px;cursor:pointer;font:inherit;
+  }
+  .controls button:hover{background:#3a3a3a}
+  .progress{position:fixed;top:0;left:0;height:3px;background:#7FB3F5;transition:width .25s ease;z-index:10}
+
+  @media (max-width:760px){
+    .cols,.stats,.bound,.tiers,.checks{grid-template-columns:1fr}
+    .flow{flex-direction:column}
+    .flow .arrow{transform:rotate(90deg)}
+    .tier-arrow{transform:rotate(90deg)}
+    .tbl .row{grid-template-columns:1fr 1fr;row-gap:4px}
+    .tbl .row.head{display:none}
+    body{overflow:auto}
+    .deck{aspect-ratio:auto;height:auto;min-height:100%}
+    .slide{position:relative;display:none;min-height:100vh}
+    .slide.active{display:flex}
+  }
+  @media print{
+    body{background:#fff;overflow:visible;display:block}
+    .deck{max-width:none;max-height:none;aspect-ratio:auto;height:auto}
+    .slide{position:relative;display:flex !important;page-break-after:always;height:100vh;inset:auto}
+    .controls,.progress{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="deck" id="deck">
+
+  <!-- 1 TITLE -->
+  <section class="slide title-slide active" data-n="01">
+    <div class="kicker">Hacks of Kindness, Sydney, Dec 2026</div>
+    <div class="wordmark">Credos</div>
+    <h1 class="tagline">Verify once, decide locally.</h1>
+    <div class="rule"></div>
+    <p>Credos cuts the repeated credentialling paperwork Australian rural and locum doctors face at every new hospital. Verification happens once, at the source. Scope of practice stays with the local health service.</p>
+  </section>
+
+  <!-- 2 PROBLEM -->
+  <section class="slide" data-n="02">
+    <div class="kicker warn">01. The Problem · 1 minute</div>
+    <h2>Before a doctor can start at any hospital, they start from zero.</h2>
+    <div class="stats">
+      <div class="stat">
+        <div class="num">3-5 hrs</div>
+        <div class="lbl">of paperwork before a doctor can begin at a single hospital</div>
+      </div>
+      <div class="stat">
+        <div class="num">2-4 wks</div>
+        <div class="lbl">for that credentialling to be approved</div>
+      </div>
+      <div class="stat">
+        <div class="num">Every time</div>
+        <div class="lbl">the same checks are repeated at the next hospital, from scratch</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 VERIFICATION VS SCOPE -->
+  <section class="slide" data-n="03">
+    <div class="kicker">02. The Solution · 1 minute</div>
+    <h2>Credentialling bundles two different things.</h2>
+    <div class="bound">
+      <div class="panel keep">
+        <div class="h">Verification · one right answer nationally</div>
+        <ul>
+          <li>Is registration current</li>
+          <li>Is the degree real</li>
+          <li>Is indemnity in force</li>
+          <li>Is there anything adverse</li>
+        </ul>
+        <div class="tag" style="font-family:ui-monospace,Menlo,monospace;font-size:clamp(8px,.9vw,12px);letter-spacing:.06em;color:var(--accent);margin-top:clamp(6px,1vw,12px)">Checked once, at the source</div>
+      </div>
+      <div class="panel own">
+        <div class="h">Scope · depends on the site</div>
+        <ul>
+          <li>Its theatre and equipment</li>
+          <li>Its staffing and backup</li>
+          <li>Its case mix</li>
+          <li>What this doctor may do here</li>
+        </ul>
+        <div class="tag" style="font-family:ui-monospace,Menlo,monospace;font-size:clamp(8px,.9vw,12px);letter-spacing:.06em;color:var(--warn);margin-top:clamp(6px,1vw,12px)">Decided locally, every time</div>
+      </div>
+    </div>
+    <div class="callout">
+      <p><strong>Credos never makes the second decision.</strong> It gives the hospital signatory evidence they can defend, not a request to trust another hospital.</p>
+    </div>
+  </section>
+
+  <!-- 4 DEMO FLOW -->
+  <section class="slide" data-n="04">
+    <div class="kicker">02. The Solution · The flow</div>
+    <h2>Four screens, one decision left for the officer.</h2>
+    <div class="flow">
+      <div class="step">
+        <div class="n">SCREEN 1</div>
+        <div class="t">Doctor profile</div>
+        <div class="d">One profile. Every credential shows its status, its source, and when it was last checked.</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="step">
+        <div class="n">SCREEN 2</div>
+        <div class="t">Requirements by location</div>
+        <div class="d">Pick a health service. See which rules apply to this doctor there, and which the profile already satisfies.</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="step">
+        <div class="n">SCREEN 3</div>
+        <div class="t">Credential file</div>
+        <div class="d">The officer opens the file and inspects any source check behind any claim.</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="step">
+        <div class="n">SCREEN 4</div>
+        <div class="t">Local decision</div>
+        <div class="d">The one thing only they can decide: scope at their site. Recorded with who approved it, and when.</div>
+      </div>
+    </div>
+    <div class="callout">
+      <p><strong>The shift:</strong> the officer stops re-keying known facts and starts adjudicating the handful of things that are genuinely theirs.</p>
+    </div>
+  </section>
+
+  <!-- 5 RELIANCE -->
+  <section class="slide" data-n="05">
+    <div class="kicker">02. The Solution · Reliance</div>
+    <h2>The officer sees how much weight a check can bear.</h2>
+    <div class="tbl">
+      <div class="row head">
+        <div class="c">Credential</div>
+        <div class="c">Source</div>
+        <div class="c">Checked</div>
+        <div class="c">Reliance</div>
+      </div>
+      <div class="row">
+        <div class="c strong">Ahpra registration</div>
+        <div class="c">Ahpra register</div>
+        <div class="c mono">4 Dec 2026</div>
+        <div class="meter"><span class="bar"><i style="width:98%"></i></span><span class="pct">0.98</span></div>
+      </div>
+      <div class="row">
+        <div class="c strong">Medical degree</div>
+        <div class="c">University transcript</div>
+        <div class="c mono">4 Dec 2026</div>
+        <div class="meter"><span class="bar"><i style="width:94%"></i></span><span class="pct">0.94</span></div>
+      </div>
+      <div class="row">
+        <div class="c strong">Indemnity insurance</div>
+        <div class="c">Insurer certificate</div>
+        <div class="c mono">4 Dec 2026</div>
+        <div class="meter"><span class="bar"><i style="width:91%"></i></span><span class="pct">0.91</span></div>
+      </div>
+      <div class="row">
+        <div class="c strong">Police check</div>
+        <div class="c">State police</div>
+        <div class="c mono">2 Feb 2026</div>
+        <div class="meter"><span class="bar"><i class="low" style="width:72%"></i></span><span class="pct">0.72</span></div>
+      </div>
+      <div class="row">
+        <div class="c strong">Scope at this site</div>
+        <div class="c">Not verifiable</div>
+        <div class="c mono">Local</div>
+        <div class="c mono" style="color:var(--warn)">Officer decides</div>
+      </div>
+    </div>
+    <div class="callout">
+      <p><strong>A weight, not a verdict.</strong> Each item carries a typed judgment with a probability. The model reads and scores. Deterministic code applies the hospital's rule. The officer decides scope.</p>
+    </div>
+  </section>
+
+  <!-- 6 THE OBJECTION -->
+  <section class="slide" data-n="06">
+    <div class="kicker warn">02. The Solution · The objection</div>
+    <h2>Their system is expensive. They will not risk a leak to fix it.</h2>
+    <div class="cols">
+      <div>
+        <ul class="clean">
+          <li><strong>What they are actually afraid of</strong> is not the licence fee. It is the headline.</li>
+          <li>A credentialling officer who leaks a doctor's file ends their career, and the hospital's reputation with it.</li>
+          <li>So "sign up for our service" is the wrong ask. Price is not the lever. Risk is.</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="clean">
+          <li><strong>Nothing moves.</strong> Their intranet stays the system of record.</li>
+          <li><strong>We never hold their documents.</strong> Not the file, not a copy, not a backup.</li>
+          <li><strong>We pre-fill their existing forms</strong> and hand the file back. No migration, no rip-and-replace.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout warn">
+      <p>We are not asking them to replace a working system. <strong>We are removing the repetition around it.</strong></p>
+    </div>
+  </section>
+
+  <!-- 7 ARCHITECTURE -->
+  <section class="slide" data-n="07">
+    <div class="kicker">02. The Solution · Architecture and innovation</div>
+    <h2>Prove the claim. Do not move the register.</h2>
+    <div class="tiers">
+      <div class="tier">
+        <div class="h">Register</div>
+        <div class="b">Practitioner records keyed by registration number. Stands in for Ahpra. Stays where it is.</div>
+        <div class="tag">Simulated in the demo</div>
+      </div>
+      <div class="tier-arrow">→<small>proves</small></div>
+      <div class="tier">
+        <div class="h">Proof</div>
+        <div class="b">A zero-knowledge proof that the registration is in the register and current, without shipping the register or the identifier.</div>
+        <div class="tag">Travels, not the data</div>
+      </div>
+      <div class="tier-arrow">→<small>presents</small></div>
+      <div class="tier locked">
+        <div class="h">Hospital intranet</div>
+        <div class="b">The claim, its source, its timestamp and its reliance. Scope decision recorded locally.</div>
+        <div class="tag">Never leaves the hospital</div>
+      </div>
+    </div>
+    <div class="callout">
+      <p><strong>This is the innovation.</strong> The obvious approach is a national database of doctor records. That is the thing rural hospitals will not trust. Credos proves claims against the register without shipping it.</p>
+      <p>Identifiers are random, not derived. A hash of a short registration number is reversible in seconds, so nothing is keyed on one.</p>
+    </div>
+  </section>
+
+  <!-- 8 WHAT IS REUSABLE -->
+  <section class="slide" data-n="08">
+    <div class="kicker">02. The Solution · What is reusable</div>
+    <h2>Not everything is portable. The hospital's policy decides what is.</h2>
+    <div class="checks">
+      <div class="check">
+        <div class="h">Reused from the record</div>
+        <ul>
+          <li>Ahpra registration and type</li>
+          <li>Qualifications, verified at source once</li>
+          <li>Indemnity insurance, current</li>
+          <li>Identity documents</li>
+        </ul>
+        <div class="tag">Verified once, valid nationally</div>
+      </div>
+      <div class="check renew">
+        <div class="h">Reused only while current</div>
+        <ul>
+          <li>Police check</li>
+          <li>Working with Children Check, state-based</li>
+          <li>Immunisation status</li>
+        </ul>
+        <div class="tag">Expiry set by the hospital's rule</div>
+      </div>
+      <div class="check local">
+        <div class="h">Done for this hospital</div>
+        <ul>
+          <li>Scope of clinical practice</li>
+          <li>Privileges and conditions</li>
+          <li>Committee sign-off</li>
+          <li>Local references and declarations</li>
+        </ul>
+        <div class="tag">Never portable, by design</div>
+      </div>
+    </div>
+    <div class="callout">
+      <p><strong>The platform does not decide what counts, and neither does the model.</strong> Each health service supplies its own rule set: which checks it accepts from elsewhere, how old they may be, and which it performs itself.</p>
+    </div>
+  </section>
+
+  <!-- 9 BUSINESS MODEL -->
+  <section class="slide" data-n="09">
+    <div class="kicker">03. Customers and business model · 1 minute</div>
+    <h2>Who pays, and what it is worth to them.</h2>
+    <div class="cols">
+      <div>
+        <ul class="clean">
+          <li><strong>Rural and regional health services:</strong> the acute pain. Locum cover needed now, not in four weeks.</li>
+          <li><strong>Locum agencies and medical workforce teams:</strong> they place doctors repeatedly and absorb the paperwork cost every time.</li>
+          <li><strong>State health services and hospital groups:</strong> one credential record across many facilities.</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="clean">
+          <li><strong>The hospital already pays for this:</strong> 3 to 5 officer hours per doctor, plus the vacancy while it waits.</li>
+          <li><strong>We price below the labour we remove,</strong> so the saving is immediate and visible on their own payroll.</li>
+          <li><strong>One avoided vacant rural shift</strong> is worth more than credentialling that doctor for a year.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout">
+      <p><strong>Illustratively:</strong> 4 officer hours at a $60 loaded rate is $240 of labour per doctor. Priced at $120 per credential, the hospital halves that cost and gets the doctor weeks sooner. The vacancy costs more than both.</p>
+    </div>
+  </section>
+
+  <!-- 10 WHAT EXISTS -->
+  <section class="slide" data-n="10">
+    <div class="kicker">04. Technical · What exists</div>
+    <h2>A working slice, not a slideware architecture.</h2>
+    <div class="bound">
+      <div class="panel keep">
+        <div class="h">In the repo</div>
+        <ul>
+          <li>Mock register: 60 synthetic practitioners, 16 hand-built demo cases</li>
+          <li>Requirements by health service, keyed by location</li>
+          <li>Jev typed judgments per credential, with a mock fallback</li>
+          <li>Next.js app with doctor and hospital views</li>
+          <li>Zero-knowledge tooling and circuit folder</li>
+        </ul>
+      </div>
+      <div class="panel own">
+        <div class="h">Not yet</div>
+        <ul>
+          <li>Real Ahpra or Provider Connect Australia integration</li>
+          <li>Live issuer signatures and revocation lists</li>
+          <li>Legal reliance agreements between services</li>
+          <li>Continuous monitoring</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout">
+      <p><strong>Everything in the right column is integration, not invention.</strong> The slice proves the architecture end to end on synthetic data.</p>
+    </div>
+  </section>
+
+  <!-- 11 SCALE AND IMPACT -->
+  <section class="slide" data-n="11">
+    <div class="kicker">03. Scale and impact</div>
+    <h2>Why this compounds, and why it lasts.</h2>
+    <div class="cols">
+      <div>
+        <ul class="clean">
+          <li><strong>Every new health service makes the record more valuable:</strong> a doctor verified once is reusable at the next site.</li>
+          <li><strong>Every new doctor makes the network more valuable to hospitals:</strong> faster locum cover without extra admin.</li>
+          <li><strong>The verification layer is the moat.</strong> Getting sources to attest is unglamorous, slow, and exactly what nobody wants to rebuild.</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="clean">
+          <li><strong>The impact is social:</strong> every week of credentialling delay removed is a week of rural cover restored.</li>
+          <li><strong>It is not an environmental play,</strong> and we do not claim one. Paper saved is a rounding error.</li>
+          <li><strong>It endures because scope stays local.</strong> Scaling the record never means centralising clinical authority.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout">
+      <p><strong>The measure is rural shifts filled, not tonnes of paper saved.</strong> That is the number we will report.</p>
+    </div>
+  </section>
+
+  <!-- 12 ASK -->
+  <section class="slide ask-slide" data-n="12">
+    <div class="kicker">The Ask</div>
+    <h2>Give us one health service and one form set.</h2>
+    <div class="rule"></div>
+    <p>We will build the credential file against that service's real paperwork and measure time to first shift before and after. No real practitioner data is required. Synthetic cases and sample documents will do. Then two or three services share one record, and source attestation follows.</p>
+    <div class="ask-grid">
+      <div>
+        <div class="h">What we need</div>
+        <div class="b">One rural health service and a credentialling officer willing to test.</div>
+      </div>
+      <div>
+        <div class="h">What we deliver</div>
+        <div class="b">A working credential file that pre-fills that service's real forms.</div>
+      </div>
+      <div>
+        <div class="h">How we prove it</div>
+        <div class="b">Time to first shift, measured before and after. Nothing else counts.</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="controls">
+  <button id="prev" aria-label="Previous slide">←</button>
+  <span id="counter">1 / 12</span>
+  <button id="next" aria-label="Next slide">→</button>
+  <button id="print" aria-label="Print">Print</button>
+</div>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var i = 0;
+  var counter = document.getElementById('counter');
+  var progress = document.getElementById('progress');
+
+  function show(n){
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function(s, k){ s.classList.toggle('active', k === i); });
+    counter.textContent = (i + 1) + ' / ' + slides.length;
+    progress.style.width = ((i + 1) / slides.length * 100) + '%';
+  }
+
+  document.getElementById('next').addEventListener('click', function(){ show(i + 1); });
+  document.getElementById('prev').addEventListener('click', function(){ show(i - 1); });
+  document.getElementById('print').addEventListener('click', function(){ window.print(); });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); show(i + 1); }
+    if (e.key === 'ArrowLeft'  || e.key === 'PageUp')  { e.preventDefault(); show(i - 1); }
+    if (e.key === 'Home') { show(0); }
+    if (e.key === 'End')  { show(slides.length - 1); }
+    if (e.key === 'p' || e.key === 'P') { window.print(); }
+  });
+
+  var x0 = null;
+  document.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1));
+    x0 = null;
+  }, {passive:true});
+
+  show(0);
+})();
+</script>
+</body>
+</html>
