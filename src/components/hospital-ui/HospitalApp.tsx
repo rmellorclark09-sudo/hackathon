@@ -13,7 +13,7 @@ type Screen =
   | "document"
   | "documentSource"
   | "audit";
-type EvidenceId = "registration" | "qualification" | "insurance";
+type EvidenceId = string;
 type CaseStatus = "Ready for review" | "In local review" | "Awaiting doctor" | "Decisions recorded";
 type ScopeChoice = "Approve" | "Defer";
 type SearchFilter = "All" | "Doctors" | "Patients" | "Hospital documents";
@@ -39,6 +39,7 @@ type Evidence = {
 
 type CaseRecord = {
   id: string;
+  doctorId?: string;
   initials: string;
   name: string;
   role: string;
@@ -52,6 +53,7 @@ type CaseRecord = {
   scope: string[];
   decision: Record<string, ScopeChoice>;
   request?: { document: EvidenceId; reason: string; by: string; at: string };
+  allCredentials?: { credential_type: string; title: string; status: string; source: string | null; valid_until: string | null; has_pdf: boolean }[];
 };
 
 type AuditEvent = {
@@ -1170,6 +1172,35 @@ function CredentialFile({
             </button>
           ))}
         </div>
+        {record.allCredentials && record.allCredentials.length > 0 && (
+          <>
+            <div className="section-heading">
+              <div>
+                <h2>All credentials</h2>
+                <p>{record.allCredentials.length} items on file</p>
+              </div>
+            </div>
+            <div className="evidence-list">
+              {record.allCredentials.map((cred) => (
+                <div key={cred.credential_type} className="evidence-row" style={{ cursor: "default" }}>
+                  <span className={`document-icon ${cred.status === "expired" || cred.status === "not_submitted" ? "attention" : ""}`}>
+                    <Icon name="doc" />
+                  </span>
+                  <span className="row-copy">
+                    <b>{cred.title}</b>
+                    <small>{cred.source ?? "—"}{cred.valid_until ? ` · Valid until ${cred.valid_until}` : ""}</small>
+                    <span className="tag-line">
+                      <StatusPill status={cred.status === "verified" ? "Simulated source match" : cred.status === "expired" ? "Expired" : cred.status === "not_submitted" ? "Awaiting applicant" : cred.status.replace(/_/g, " ")} />
+                    </span>
+                  </span>
+                  {cred.has_pdf && record.doctorId && (
+                    <a href={`/api/documents?doctor=${record.doctorId}&type=${cred.credential_type}`} target="_blank" rel="noopener" style={{ fontSize: 12, color: "#1A63C4", textDecoration: "none", whiteSpace: "nowrap", padding: "4px 8px" }}>PDF</a>
+                  )}
+                </div>
+              ))}
+            </div>
+          </>
+        )}
         <div className="section-heading">
           <div>
             <h2>Local review</h2>
@@ -1289,12 +1320,38 @@ function SourceDocument({
   back: () => void;
 }) {
   const [expanded, setExpanded] = useState(false);
+  const [showPdf, setShowPdf] = useState(false);
   const sourceName =
-    evidence.id === "registration"
+    evidence.id === "ahpra_registration" || evidence.id === "registration"
       ? "SIMULATED AHPRA REGISTER"
-      : evidence.id === "qualification"
+      : evidence.id === "qualifications" || evidence.id === "qualification"
         ? "SYNTHETIC ISSUER RECORD"
         : "SYNTHETIC INSURANCE CERTIFICATE";
+  const pdfType = evidence.id === "registration" ? "ahpra_registration"
+    : evidence.id === "qualification" ? "qualifications"
+    : evidence.id === "insurance" ? "professional_indemnity"
+    : evidence.id;
+  const hasPdf = !!record.doctorId;
+  const pdfUrl = hasPdf ? `/api/documents?doctor=${record.doctorId}&type=${pdfType}` : null;
+
+  if (showPdf && pdfUrl) {
+    return (
+      <>
+        <PageHeader title="PDF document" back={() => setShowPdf(false)} />
+        <main className="page-content source-content expanded">
+          <div className="synthetic-label">
+            <Icon name="info" />
+            <span>
+              <b>Simulated document</b>
+              <small>Mock PDF · not from a live source</small>
+            </span>
+          </div>
+          <iframe src={pdfUrl} style={{ width: "100%", height: "calc(100vh - 160px)", border: "none", borderRadius: 8 }} title={evidence.title} />
+        </main>
+      </>
+    );
+  }
+
   return (
     <>
       <PageHeader title="Source document" back={back} />
@@ -1329,6 +1386,11 @@ function SourceDocument({
         <button className="secondary-button full" onClick={() => setExpanded((value) => !value)}>
           {expanded ? "Fit document to phone" : "Expand document"}
         </button>
+        {pdfUrl && (
+          <button className="secondary-button full" style={{ marginTop: 8 }} onClick={() => setShowPdf(true)}>
+            View uploaded PDF
+          </button>
+        )}
       </main>
     </>
   );
@@ -1944,11 +2006,43 @@ function AuditLog({
   );
 }
 
-export default function HospitalApp() {
-  const [cases, setCases] = useState<CaseRecord[]>(seedCases);
+export default function HospitalApp({
+  initialCases,
+  hospitalName,
+  hospitalId,
+}: {
+  initialCases?: unknown[];
+  hospitalName?: string;
+  hospitalId?: string;
+} = {}) {
+  const mappedCases = useMemo(() => {
+    if (!initialCases?.length) return null;
+    return initialCases.map((raw: unknown) => {
+      const c = raw as Record<string, unknown>;
+      return {
+      id: String(c.id ?? ""),
+      doctorId: String((c as Record<string, unknown>).doctorId ?? ""),
+      initials: String(c.initials ?? ""),
+      name: String(c.name ?? ""),
+      role: String(c.role ?? ""),
+      startDate: String(c.startDate ?? ""),
+      startOrder: Number(c.startOrder ?? 0),
+      facility: hospitalName ?? String(c.facility ?? ""),
+      agency: c.agency ? String(c.agency) : undefined,
+      status: (c.status as CaseStatus) ?? "Ready for review",
+      nextAction: String(c.nextAction ?? ""),
+      evidence: Array.isArray(c.evidence) ? c.evidence as Evidence[] : [],
+      scope: Array.isArray(c.scope) ? c.scope as string[] : [],
+      decision: (c.decision as Record<string, ScopeChoice>) ?? {},
+      allCredentials: Array.isArray((c as Record<string, unknown>).allCredentials) ? (c as Record<string, unknown>).allCredentials as { credential_type: string; title: string; status: string; source: string | null; valid_until: string | null; has_pdf: boolean }[] : undefined,
+    };
+    });
+  }, [initialCases, hospitalName]);
+
+  const [cases, setCases] = useState<CaseRecord[]>(mappedCases ?? seedCases);
   const [events, setEvents] = useState<AuditEvent[]>(SEED_AUDIT);
   const [screen, setScreen] = useState<Screen>("queue");
-  const [selectedId, setSelectedId] = useState("amelia");
+  const [selectedId, setSelectedId] = useState(() => mappedCases?.[0]?.id ?? "amelia");
   const [evidenceId, setEvidenceId] = useState<EvidenceId>("insurance");
   const [filter, setFilter] = useState<CaseStatus>("Ready for review");
   const [query, setQuery] = useState("");
