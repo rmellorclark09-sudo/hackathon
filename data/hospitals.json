@@ -5,6 +5,7 @@
     {
       "hospital_id": "NSW-BHH",
       "name": "Broken Hill Base Hospital",
+      "entity_type": "hospital",
       "town": "Broken Hill",
       "state": "NSW",
       "postcode": "2880",
@@ -23,6 +24,7 @@
     {
       "hospital_id": "QLD-LRH",
       "name": "Longreach Hospital",
+      "entity_type": "hospital",
       "town": "Longreach",
       "state": "QLD",
       "postcode": "4730",
@@ -41,6 +43,7 @@
     {
       "hospital_id": "NT-ASH",
       "name": "Alice Springs Hospital",
+      "entity_type": "hospital",
       "town": "Alice Springs",
       "state": "NT",
       "postcode": "0870",
@@ -59,6 +62,7 @@
     {
       "hospital_id": "WA-KHC",
       "name": "Kalgoorlie Health Campus",
+      "entity_type": "hospital",
       "town": "Kalgoorlie",
       "state": "WA",
       "postcode": "6430",
@@ -77,6 +81,7 @@
     {
       "hospital_id": "WA-BHC",
       "name": "Broome Health Campus",
+      "entity_type": "hospital",
       "town": "Broome",
       "state": "WA",
       "postcode": "6725",
@@ -95,6 +100,7 @@
     {
       "hospital_id": "SA-PIH",
       "name": "Port Augusta Hospital",
+      "entity_type": "hospital",
       "town": "Port Augusta",
       "state": "SA",
       "postcode": "5700",
@@ -113,6 +119,7 @@
     {
       "hospital_id": "QLD-MTI",
       "name": "Mount Isa Hospital",
+      "entity_type": "hospital",
       "town": "Mount Isa",
       "state": "QLD",
       "postcode": "4825",
@@ -131,6 +138,7 @@
     {
       "hospital_id": "NSW-DBO",
       "name": "Dubbo Base Hospital",
+      "entity_type": "hospital",
       "town": "Dubbo",
       "state": "NSW",
       "postcode": "2830",
@@ -145,6 +153,56 @@
       "credentialling_contact": "Dr Amara Singh",
       "credentialling_email": "cred.officer@wnswlhd.mock.health.nsw.gov.au",
       "rules_location_id": "NSW-WNSWLHD"
+    },
+    {
+      "hospital_id": "AGY-RLD",
+      "name": "Rural Locums Direct",
+      "entity_type": "agency",
+      "town": "Sydney",
+      "state": "NSW",
+      "postcode": "2000",
+      "health_service": "Locum staffing agency",
+      "health_service_id": "AGY-RLD",
+      "remoteness": "metropolitan",
+      "beds": 0,
+      "has_theatre": false,
+      "has_icu": false,
+      "has_maternity": false,
+      "staffing_level": "agency",
+      "credentialling_contact": "Sarah Chen",
+      "credentialling_email": "credentials@rurallocums.mock.com.au",
+      "rules_location_id": "AU",
+      "placement_locations": [
+        "NSW-FWLHD",
+        "NSW-WNSWLHD",
+        "QLD-CQHHS",
+        "QLD-NWHHS",
+        "SA-FUNLHN"
+      ]
+    },
+    {
+      "hospital_id": "AGY-OMP",
+      "name": "Outback Medical Personnel",
+      "entity_type": "agency",
+      "town": "Melbourne",
+      "state": "VIC",
+      "postcode": "3000",
+      "health_service": "Locum staffing agency",
+      "health_service_id": "AGY-OMP",
+      "remoteness": "metropolitan",
+      "beds": 0,
+      "has_theatre": false,
+      "has_icu": false,
+      "has_maternity": false,
+      "staffing_level": "agency",
+      "credentialling_contact": "Marcus Djuric",
+      "credentialling_email": "cred@outbackmedical.mock.com.au",
+      "rules_location_id": "AU",
+      "placement_locations": [
+        "NT-HEALTH",
+        "WA-WACHS",
+        "QLD-NWHHS"
+      ]
     }
   ]
 }

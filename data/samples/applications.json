@@ -81,6 +81,26 @@
       "credential_match": "all_verified",
       "scope_requested": "Rural generalist — ED, obstetrics, general medicine",
       "notes": "Second application from same doctor to different site. Credentials reused, no re-upload needed."
+    },
+    {
+      "application_id": "APP-009",
+      "doctor_id": "DOC-003",
+      "hospital_id": "AGY-RLD",
+      "applied_date": "2026-12-02",
+      "status": "ready_for_review",
+      "credential_match": "all_verified",
+      "scope_requested": "Emergency medicine — locum placements NSW/QLD/SA",
+      "notes": "Agency pre-screening. Credential file verified. Placing at Broken Hill and Mount Isa."
+    },
+    {
+      "application_id": "APP-010",
+      "doctor_id": "DOC-005",
+      "hospital_id": "AGY-OMP",
+      "applied_date": "2026-12-03",
+      "status": "action_required",
+      "credential_match": "partial",
+      "scope_requested": "General practice — supervised, NT/WA placement",
+      "notes": "IMG on 482 visa. Missing WWCC, immunisation. Provisional registration requires supervision."
     }
   ]
 }

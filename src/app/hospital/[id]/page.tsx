@@ -14,14 +14,25 @@ export default async function HospitalQueuePage({ params }: { params: Promise<{ 
 
   return (
     <main className="mx-auto max-w-lg px-4 py-10">
-      <Link href="/hospital" className="text-xs text-primary hover:underline">← All hospitals</Link>
+      <Link href="/hospital" className="text-xs text-primary hover:underline">← All organisations</Link>
 
       <div className="mt-4">
-        <h1 className="text-2xl font-semibold">{hospital.name}</h1>
+        <div className="flex items-center gap-2">
+          <h1 className="text-2xl font-semibold">{hospital.name}</h1>
+          {hospital.entity_type !== "hospital" && (
+            <span className="rounded bg-blue-100 px-2 py-0.5 text-xs font-medium text-blue-700 uppercase">{hospital.entity_type}</span>
+          )}
+        </div>
         <p className="text-sm text-gray-500">{hospital.town}, {hospital.state} · {hospital.health_service}</p>
-        <p className="mt-1 text-xs text-gray-400">
-          {hospital.beds} beds · {hospital.has_theatre ? "Theatre" : "No theatre"} · {hospital.has_icu ? "ICU" : "No ICU"} · {hospital.has_maternity ? "Maternity" : "No maternity"}
-        </p>
+        {hospital.entity_type === "agency" && hospital.placement_locations ? (
+          <p className="mt-1 text-xs text-gray-400">
+            Places into: {hospital.placement_locations.join(", ")}
+          </p>
+        ) : (
+          <p className="mt-1 text-xs text-gray-400">
+            {hospital.beds} beds · {hospital.has_theatre ? "Theatre" : "No theatre"} · {hospital.has_icu ? "ICU" : "No ICU"} · {hospital.has_maternity ? "Maternity" : "No maternity"}
+          </p>
+        )}
       </div>
 
       <h2 className="mt-8 text-lg font-semibold">Credentialling queue</h2>

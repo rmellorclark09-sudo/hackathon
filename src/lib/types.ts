@@ -40,9 +40,12 @@ export interface Doctor {
   credentials: CredentialProof[];
 }
 
+export type EntityType = "hospital" | "clinic" | "agency";
+
 export interface Hospital {
   hospital_id: string;
   name: string;
+  entity_type: EntityType;
   town: string;
   state: string;
   postcode: string;
@@ -57,6 +60,8 @@ export interface Hospital {
   credentialling_contact: string;
   credentialling_email: string;
   rules_location_id: string;
+  // Agencies place into multiple locations
+  placement_locations?: string[];
 }
 
 export interface Application {

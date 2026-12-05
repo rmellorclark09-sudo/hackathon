@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 
-export type UserRole = "doctor" | "hospital";
+export type UserRole = "doctor" | "hospital" | "agency";
 
 export interface SessionUser {
   id: string;
@@ -36,7 +36,14 @@ const DEMO_USERS: Record<string, SessionUser & { pin: string }> = {
     id: "hosp-alice",
     name: "Alice Springs Hospital",
     role: "hospital",
-    entity_id: "HOSP-003",
+    entity_id: "NT-ASH",
+    pin: "5678",
+  },
+  "agy-rld": {
+    id: "agy-rld",
+    name: "Rural Locums Direct",
+    role: "agency",
+    entity_id: "AGY-RLD",
     pin: "5678",
   },
 };
