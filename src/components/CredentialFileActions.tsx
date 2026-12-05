@@ -80,7 +80,7 @@ interface BasicResult {
   verified: number;
   failed: number;
   expired: number;
-  results: { credential_type: string; commitment_valid: boolean; not_expired: boolean; message: string }[];
+  results: { credential_type: string; commitment_valid: boolean; proof_valid: boolean; not_expired: boolean; message: string }[];
 }
 
 const statusIcons: Record<string, { icon: string; color: string }> = {
@@ -205,7 +205,7 @@ export function VerifyCredentialFile({ locationId }: { locationId?: string }) {
             {basicResult.results.map((r) => (
               <div key={r.credential_type} className="flex items-center justify-between rounded bg-gray-50 px-3 py-1.5 text-xs">
                 <span>{r.credential_type.replace(/_/g, " ")}</span>
-                <span className={r.commitment_valid && r.not_expired ? "text-emerald-600" : "text-red-600"}>
+                <span className={r.commitment_valid && r.proof_valid && r.not_expired ? "text-emerald-600" : "text-red-600"}>
                   {r.message}
                 </span>
               </div>

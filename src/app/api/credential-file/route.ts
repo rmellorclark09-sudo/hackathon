@@ -10,6 +10,6 @@ export async function GET(req: Request) {
   const doctor = await getDoctor(doctorId);
   if (!doctor) return NextResponse.json({ error: "Not found" }, { status: 404 });
 
-  const credentialFile = generateCredentialFile(doctor);
+  const credentialFile = await generateCredentialFile(doctor);
   return NextResponse.json(credentialFile);
 }

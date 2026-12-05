@@ -2,32 +2,36 @@ import type { Doctor } from "./types";
 import {
   generateProof,
   verifyCommitment,
+  verifyProof,
   buildCredentialFile,
+  getVerificationKey,
   type CredentialFile,
   type CredentialFileEntry,
 } from "./zkproof";
 import { getRulesForLocation, type EffectiveRule } from "./rules";
 
-export function generateCredentialFile(doctor: Doctor): CredentialFile {
-  const entries: CredentialFileEntry[] = doctor.credentials
-    .filter((c) => c.content_hash && c.proof_type)
-    .map((c) => {
-      const { proof, publicSignals, salt } = generateProof(c.content_hash!);
-      return {
-        credential_type: c.credential_type,
-        content_hash: c.content_hash!,
-        salt,
-        public_signals: publicSignals,
-        proof,
-        source: c.source ?? "unknown",
-        timestamp: c.timestamp ?? new Date().toISOString(),
-        valid_until: c.valid_until,
-        metadata: c.details ?? {},
-        simulated: c.simulated,
-      };
-    });
+export async function generateCredentialFile(doctor: Doctor): Promise<CredentialFile> {
+  const vkey = await getVerificationKey();
+  const entries: CredentialFileEntry[] = [];
 
-  return buildCredentialFile(doctor.registration_number, doctor.name, entries);
+  for (const c of doctor.credentials) {
+    if (!c.content_hash || !c.proof_type) continue;
+    const { proof, publicSignals, salt } = await generateProof(c.content_hash);
+    entries.push({
+      credential_type: c.credential_type,
+      content_hash: c.content_hash,
+      salt,
+      public_signals: publicSignals,
+      proof,
+      source: c.source ?? "unknown",
+      timestamp: c.timestamp ?? new Date().toISOString(),
+      valid_until: c.valid_until,
+      metadata: c.details ?? {},
+      simulated: c.simulated,
+    });
+  }
+
+  return buildCredentialFile(doctor.registration_number, doctor.name, entries, vkey);
 }
 
 export interface CredentialFileVerification {
@@ -40,6 +44,7 @@ export interface CredentialFileVerification {
   results: {
     credential_type: string;
     commitment_valid: boolean;
+    proof_valid: boolean;
     not_expired: boolean;
     source: string;
     timestamp: string;
@@ -47,7 +52,6 @@ export interface CredentialFileVerification {
   }[];
 }
 
-// Map credential types to requirement IDs (same as rules.ts)
 const CREDENTIAL_TO_REQ: Record<string, string> = {
   ahpra_registration: "REG",
   national_police_check: "NPC",
@@ -93,7 +97,7 @@ export async function verifyCredentialFileForLocation(
   file: CredentialFile,
   locationId: string,
 ): Promise<CredentialFileForLocation> {
-  const proofVerification = verifyCredentialFile(file);
+  const proofVerification = await verifyCredentialFile(file);
   const effectiveRules = await getRulesForLocation(locationId);
 
   const proofByType = new Map(
@@ -129,7 +133,6 @@ export async function verifyCredentialFileForLocation(
       };
     }
 
-    // Find credential in the file that matches this requirement
     const matchingCredTypes = Object.entries(CREDENTIAL_TO_REQ)
       .filter(([, reqId]) => reqId === rule.requirement_id)
       .map(([ct]) => ct);
@@ -155,13 +158,13 @@ export async function verifyCredentialFileForLocation(
       };
     }
 
-    const isCovered = matchingProof.commitment_valid && matchingProof.not_expired;
+    const isCovered = matchingProof.commitment_valid && matchingProof.proof_valid && matchingProof.not_expired;
     return {
       requirement_id: rule.requirement_id,
       requirement_name: rule.requirement_name,
       status: isCovered ? "covered" as const : "gap" as const,
       credential_type: matchingProof.credential_type,
-      proof_valid: matchingProof.commitment_valid,
+      proof_valid: matchingProof.proof_valid,
       not_expired: matchingProof.not_expired,
       rule_text: rule.rule,
       inherited_from: rule.inherited_from,
@@ -184,33 +187,38 @@ export async function verifyCredentialFileForLocation(
   };
 }
 
-export function verifyCredentialFile(file: CredentialFile): CredentialFileVerification {
+export async function verifyCredentialFile(file: CredentialFile): Promise<CredentialFileVerification> {
   const now = new Date();
-  const results = file.credentials.map((entry) => {
-    const commitmentValid = verifyCommitment(
-      entry.content_hash,
-      entry.salt,
-      entry.public_signals,
-    );
-    const notExpired = entry.valid_until === null || new Date(entry.valid_until) > now;
+  const results = await Promise.all(
+    file.credentials.map(async (entry) => {
+      const commitmentValid = await verifyCommitment(
+        entry.content_hash,
+        entry.salt,
+        entry.public_signals,
+      );
+      const proofValid = await verifyProof(entry.proof, entry.public_signals);
+      const notExpired = entry.valid_until === null || new Date(entry.valid_until) > now;
 
-    let message = "Verified";
-    if (!commitmentValid) message = "Commitment mismatch — document may have been tampered with";
-    else if (!notExpired) message = "Credential has expired";
+      let message = "ZK proof verified ✓";
+      if (!commitmentValid) message = "Commitment mismatch — document may have been tampered with";
+      else if (!proofValid) message = "ZK proof invalid — proof does not verify";
+      else if (!notExpired) message = "Credential has expired";
 
-    return {
-      credential_type: entry.credential_type,
-      commitment_valid: commitmentValid,
-      not_expired: notExpired,
-      source: entry.source,
-      timestamp: entry.timestamp,
-      message,
-    };
-  });
+      return {
+        credential_type: entry.credential_type,
+        commitment_valid: commitmentValid,
+        proof_valid: proofValid,
+        not_expired: notExpired,
+        source: entry.source,
+        timestamp: entry.timestamp,
+        message,
+      };
+    }),
+  );
 
-  const verified = results.filter((r) => r.commitment_valid && r.not_expired).length;
-  const failed = results.filter((r) => !r.commitment_valid).length;
-  const expired = results.filter((r) => !r.not_expired).length;
+  const verified = results.filter((r) => r.commitment_valid && r.proof_valid && r.not_expired).length;
+  const failed = results.filter((r) => !r.commitment_valid || !r.proof_valid).length;
+  const expired = results.filter((r) => r.commitment_valid && r.proof_valid && !r.not_expired).length;
 
   return {
     holder_id: file.holder_id,

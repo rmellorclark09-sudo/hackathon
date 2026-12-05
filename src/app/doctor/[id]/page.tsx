@@ -5,6 +5,7 @@ import { verifyAll } from "@/lib/proof";
 import { CredentialCard } from "@/components/CredentialCard";
 import { ApplicationBadge } from "@/components/StatusBadge";
 import { GenerateCredentialFile } from "@/components/CredentialFileActions";
+import { DocumentUpload } from "@/components/DocumentUpload";
 
 export default async function DoctorProfilePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -37,6 +38,10 @@ export default async function DoctorProfilePage({ params }: { params: Promise<{ 
       </div>
 
       <div className="mt-6">
+        <DocumentUpload doctorId={doctor.doctor_id} />
+      </div>
+
+      <div className="mt-4">
         <GenerateCredentialFile doctorId={doctor.doctor_id} />
       </div>
 

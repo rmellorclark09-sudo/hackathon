@@ -18,9 +18,9 @@ export async function POST(req: Request) {
       return NextResponse.json(result);
     }
 
-    const verification = verifyCredentialFile(credentialFile);
+    const verification = await verifyCredentialFile(credentialFile);
     return NextResponse.json(verification);
-  } catch {
-    return NextResponse.json({ error: "Failed to parse credential file" }, { status: 400 });
+  } catch (e) {
+    return NextResponse.json({ error: "Failed to verify credential file", detail: String(e) }, { status: 400 });
   }
 }
